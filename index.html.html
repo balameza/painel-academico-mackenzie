@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Acadêmico — Direito Mackenzie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --bg-page:#faf8f6;
+  --surface-1:#ffffff;
+  --surface-2:#ffffff;
+  --surface-3:#f1ece8;
+  --border:#e8e1da;
+  --border-strong:#d6ccc1;
+  --text-primary:#2a2420;
+  --text-secondary:#6b6056;
+  --text-muted:#9c9186;
+
+  --fill-accent:#ad0000;
+  --fill-accent-2:#8a0000;
+  --on-accent:#ffffff;
+  --text-accent:#ad0000;
+  --bg-accent:#fbe9e7;
+  --border-accent:#f0c4bc;
+
+  --fill-success:#9c7322;
+  --text-success:#8a6219;
+  --bg-success:#f5edda;
+  --border-success:#e4d3a8;
+
+  --fill-warning:#b56a1e;
+  --text-warning:#a05b17;
+  --bg-warning:#fbecdb;
+  --border-warning:#edcb9d;
+
+  --text-danger:#ad0000;
+  --bg-danger:#fbe9e7;
+  --border-danger:#f0c4bc;
+
+  --text-pro:#6b4ba0;
+  --bg-pro:#efe7f8;
+  --border-pro:#d6c2ec;
+
+  --radius:8px;
+}
+html,body{background:var(--bg-page);margin:0;padding:0}
+body{min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:2rem 1.25rem 4.5rem}
+*{box-sizing:border-box}
+body{font-family:var(--font-sans);color:var(--text-primary);font-size:15px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fill-accent);color:#fff}
+.app{padding:0}
+
+.masthead{display:flex;align-items:center;justify-content:space-between;margin-bottom:0;padding-bottom:1.1rem;border-bottom:2px solid var(--text-primary);flex-wrap:wrap;gap:14px}
+.masthead-left{display:flex;align-items:center;gap:14px}
+.masthead-seal{width:46px;height:46px;flex-shrink:0}
+.masthead-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fill-accent);margin-bottom:6px;display:block;font-weight:600}
+.masthead h1{font-family:var(--font-serif);font-size:30px;font-weight:700;letter-spacing:-0.01em;color:var(--text-primary);line-height:1.1}
+.masthead p{font-size:12.5px;color:var(--text-muted);margin-top:6px;font-family:var(--font-mono);text-transform:capitalize}
+.accent-strip{height:3px;margin-bottom:1.75rem;background:var(--fill-accent)}
+.header{display:none}
+
+.nav{display:flex;gap:2px;margin-bottom:1.75rem;border-bottom:1px solid var(--border);overflow-x:auto;padding-bottom:0}
+.nav-tab{padding:9px 13px;font-size:13px;color:var(--text-muted);cursor:pointer;border:none;background:transparent;border-bottom:2.5px solid transparent;margin-bottom:-1px;font-family:var(--font-sans);font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:color .15s}
+.nav-tab.active{color:var(--fill-accent);border-bottom-color:var(--fill-accent)}
+.nav-tab:hover:not(.active){color:var(--text-secondary)}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:9px;font-size:10px;font-weight:700;font-family:var(--font-mono)}
+.nb-r{background:var(--bg-danger);color:var(--text-danger)}
+.nb-a{background:var(--bg-warning);color:var(--text-warning)}
+.nb-b{background:var(--bg-accent);color:var(--text-accent)}
+.nb-g{background:var(--bg-success);color:var(--text-success)}
+
+.pane{display:none}.pane.active{display:block}
+
+.st{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;margin-top:1.6rem;display:flex;align-items:center;gap:7px}
+.st:first-child{margin-top:0}
+.st i{color:var(--fill-accent);font-size:14px}
+
+.card{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:0.95rem 1.1rem;margin-bottom:0.55rem}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cr+.cr{margin-top:7px;padding-top:7px;border-top:1px solid var(--border)}
+
+.tag{display:inline-block;padding:2.5px 7px;border-radius:5px;font-size:10px;font-weight:700;font-family:var(--font-mono);letter-spacing:0.02em}
+.t-r{background:var(--bg-danger);color:var(--text-danger)}
+.t-a{background:var(--bg-warning);color:var(--text-warning)}
+.t-g{background:var(--bg-success);color:var(--text-success)}
+.t-b{background:var(--bg-accent);color:var(--text-accent)}
+.t-gr{background:var(--surface-3);color:var(--text-secondary)}
+.t-p{background:var(--bg-pro);color:var(--text-pro)}
+
+.gm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.5rem}
+@media (max-width:600px){.gm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.met{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:0.9rem 1rem;display:flex;flex-direction:column;gap:2px}
+.met-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:15px}
+.ml{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em}
+.mv{font-family:var(--font-serif);font-size:27px;font-weight:700;color:var(--text-primary);line-height:1.1}
+.ms{font-size:10.5px;color:var(--text-muted)}
+
+.ab{background:var(--bg-danger);border:1px solid var(--border-danger);border-radius:10px;padding:10px 13px;margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.at{font-size:13.5px;color:var(--text-danger);font-weight:700}
+.as{font-size:11px;color:var(--text-danger);opacity:0.82;margin-top:1px;font-family:var(--font-mono)}
+
+.fr{display:flex;gap:7px;align-items:flex-end;flex-wrap:wrap;margin-bottom:0.95rem;padding:0.95rem 1.05rem;background:var(--surface-3);border-radius:11px;border:1px solid var(--border)}
+.fg{display:flex;flex-direction:column;gap:4px;flex:1;min-width:100px}
+.fg label{font-size:10.5px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.03em;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{font-family:var(--font-sans);font-size:13px;padding:6px 9px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%;transition:border-color .15s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--fill-accent)}
+.fg textarea{resize:vertical;min-height:50px}
+
+.btn{cursor:pointer;font-family:var(--font-sans);border-radius:var(--radius);font-size:13px;font-weight:600;padding:6px 13px;white-space:nowrap;border:1px solid var(--border-strong);background:#fff;color:var(--text-secondary);transition:all .12s}
+.btn:hover{background:var(--surface-3);color:var(--text-primary)}
+.btn-ac{background:var(--fill-accent);color:var(--on-accent);border-color:var(--fill-accent)}
+.btn-ac:hover{background:var(--fill-accent-2);border-color:var(--fill-accent-2);color:var(--on-accent)}
+.btn-d{color:var(--text-danger);border-color:var(--border-danger);padding:3px 8px;font-size:11px;background:transparent}
+.btn-d:hover{background:var(--bg-danger)}
+.btn-sm{padding:3px 9px;font-size:11px}
+
+.lo{font-size:12px;color:var(--text-accent);text-decoration:none;display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.lo:hover{text-decoration:underline}
+
+.emp{text-align:center;padding:1.75rem 1.5rem;color:var(--text-muted);font-size:13px;font-family:var(--font-mono);border:1.5px dashed var(--border-strong);border-radius:11px}
+.emp svg{display:block;margin:0 auto 10px;opacity:0.85}
+
+.dd{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+.apill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700;font-family:var(--font-mono);letter-spacing:0.02em}
+.ap-n{background:var(--surface-3);color:var(--text-muted)}
+.ap-f{background:var(--bg-warning);color:var(--text-warning)}
+.ap-p{background:var(--bg-success);color:var(--text-success)}
+.ap-r{background:var(--bg-pro);color:var(--text-pro)}
+
+.ss{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem}
+.sb{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border-strong);background:#fff;color:var(--text-secondary);font-family:var(--font-sans);transition:all .12s}
+.sb.active{background:var(--fill-accent);color:#fff;border-color:var(--fill-accent)}
+.sb:hover:not(.active){border-color:var(--fill-accent);color:var(--text-primary)}
+
+.stab{padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-family:var(--font-sans)}
+.stab.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+
+.ssel{font-size:12px;padding:4px 7px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);font-family:var(--font-sans);cursor:pointer}
+
+.prog-bar{height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:3px;transition:width 0.4s ease}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.aula-chip{display:block;font-size:10.5px;font-weight:700;color:var(--c);background:var(--bg);padding:4px 6px;border-radius:5px;line-height:1.35;border-left:2.5px solid var(--c)}
+.nota-row{display:grid;grid-template-columns:1fr 60px 60px 70px 28px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border)}
+.nota-row:first-child{border-top:none}
+.nota-input{font-family:var(--font-sans);font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%;text-align:center}
+.nota-input:focus{outline:none;border-color:var(--fill-accent)}
+.nota-input.simulando{border-color:var(--border-warning);background:#fffbf0}
+.nota-bloco{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-bottom:1rem}
+.nota-bloco-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-3)}
+.nota-bloco-body{padding:10px 14px}
+.nota-resultado{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.nota-disc-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1rem}
+.nota-disc-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.nota-disc-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:600px){.nota-disc-body{grid-template-columns:1fr}}
+.nota-resumo-box{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 18px;gap:4px;border-top:1px solid var(--border)}
+.nota-resumo-num{font-family:var(--font-serif);font-size:28px;font-weight:700;line-height:1}
+.nota-resumo-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)}
+.nota-falta-box{background:var(--bg-accent);border:1px solid var(--border-accent);border-radius:8px;padding:10px 14px;margin:10px 14px;font-size:12px;color:var(--fill-accent);display:flex;align-items:center;gap:8px;font-weight:600}
+.nota-ok-box{background:var(--bg-success);border:1px solid var(--border-success);border-radius:8px;padding:10px 14px;margin:10px 14px;font-size:12px;color:var(--text-success);display:flex;align-items:center;gap:8px;font-weight:600}
+.nota-danger-box{background:var(--bg-danger);border:1px solid var(--border-danger);border-radius:8px;padding:10px 14px;margin:10px 14px;font-size:12px;color:var(--text-danger);display:flex;align-items:center;gap:8px;font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+.imp-item{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:7px;display:flex;align-items:flex-start;gap:10px;transition:border-color .15s}
+.imp-item.selected{border-color:var(--fill-accent);background:var(--bg-accent)}
+.imp-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--fill-accent);cursor:pointer;flex-shrink:0;margin-top:2px}
+.imp-cat-title{font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin:1.25rem 0 0.6rem;color:var(--text-muted);display:flex;align-items:center;gap:7px}
+.imp-cat-title:first-child{margin-top:0}
+.imp-cat-title i{color:var(--fill-accent)}
+.imp-field{font-size:11px;color:var(--text-muted);margin-top:3px;font-family:var(--font-mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="app">
+  <div class="masthead">
+    <div class="masthead-left">
+      <svg class="masthead-seal" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="#ad0000" stroke-width="2"/>
+        <circle cx="24" cy="24" r="17" stroke="#ad0000" stroke-width="1" stroke-dasharray="2 3"/>
+        <path d="M24 13v18M24 13l-7 4M24 13l7 4" stroke="#ad0000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 18l-2.5 6a2.5 2.5 0 0 0 5 0L13 18z" stroke="#ad0000" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M35 18l-2.5 6a2.5 2.5 0 0 0 5 0L35 18z" stroke="#ad0000" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M13 18h22" stroke="#ad0000" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M19 35h10M24 31v4" stroke="#ad0000" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="masthead-eyebrow">Direito · Mackenzie · Etapas 6–10</span>
+        <h1>Painel acadêmico</h1>
+        <p id="hdate"></p>
+      </div>
+    </div>
+    <div style="display:flex;gap:7px">
+      <a href="https://mackenzie365-my.sharepoint.com/:f:/g/personal/10434461_mackenzista_com_br/IgAnQJdV-CdnQZqAd7xL2ZTcAVQBXWAgst7hwLqla82PY7Y?e=jsTyyB" target="_blank" class="btn" style="display:flex;align-items:center;gap:5px"><i class="ti ti-brand-onedrive"></i> OneDrive</a>
+      <button class="btn" onclick="showPane('config')"><i class="ti ti-settings"></i></button>
+    </div>
+  </div>
+  <div class="accent-strip"></div>
+
+  <nav class="nav">
+    <button class="nav-tab active" onclick="showPane('overview')" id="tab-overview"><i class="ti ti-home"></i> Visão geral</button>
+    <button class="nav-tab" onclick="showPane('agenda')" id="tab-agenda"><i class="ti ti-calendar" style="color:var(--text-danger)"></i> Agenda <span class="nb nb-r" id="nb-ag">0</span></button>
+    <button class="nav-tab" onclick="showPane('apostilas')" id="tab-apostilas"><i class="ti ti-notebook" style="color:var(--text-warning)"></i> Apostilas <span class="nb nb-a" id="nb-ap">0</span></button>
+    <button class="nav-tab" onclick="showPane('notas')" id="tab-notas"><i class="ti ti-calculator" style="color:var(--fill-accent)"></i> Notas & Simulador</button>
+    <button class="nav-tab" onclick="showPane('leituras')" id="tab-leituras"><i class="ti ti-book" style="color:var(--text-accent)"></i> Leituras <span class="nb nb-b" id="nb-le">0</span></button>
+    <button class="nav-tab" onclick="showPane('trabalhos')" id="tab-trabalhos"><i class="ti ti-clipboard-list" style="color:var(--text-pro)"></i> Trabalhos <span class="nb nb-b" id="nb-tr">0</span></button>
+    <button class="nav-tab" onclick="showPane('ic')" id="tab-ic"><i class="ti ti-microscope" style="color:var(--text-success)"></i> Iniciação Científica</button>
+    <button class="nav-tab" onclick="showPane('materiais')" id="tab-materiais"><i class="ti ti-folder"></i> Materiais</button>
+    <button class="nav-tab" onclick="showPane('disciplinas')" id="tab-disciplinas"><i class="ti ti-school"></i> Disciplinas</button>
+    <button class="nav-tab" onclick="showPane('importar')" id="tab-importar"><i class="ti ti-sparkles" style="color:var(--text-success)"></i> Importar PDF</button>
+  </nav>
+
+  <div class="pane active" id="pane-overview">
+    <div id="alerts-area"></div>
+    <div class="gm">
+      <div class="met"><div class="met-icon" style="background:var(--bg-danger);color:var(--text-danger)"><i class="ti ti-alarm"></i></div><div class="ml">Prazos em 7 dias</div><div class="mv" id="m1">0</div><div class="ms">eventos</div></div>
+      <div class="met"><div class="met-icon" style="background:var(--bg-warning);color:var(--text-warning)"><i class="ti ti-notebook"></i></div><div class="ml">Apostilas pendentes</div><div class="mv" id="m2">0</div><div class="ms">a fazer</div></div>
+      <div class="met"><div class="met-icon" style="background:var(--bg-accent);color:var(--text-accent)"><i class="ti ti-book"></i></div><div class="ml">Leituras abertas</div><div class="mv" id="m3">0</div><div class="ms">textos</div></div>
+      <div class="met"><div class="met-icon" style="background:var(--bg-pro);color:var(--text-pro)"><i class="ti ti-clipboard-list"></i></div><div class="ml">Trabalhos abertos</div><div class="mv" id="m4">0</div><div class="ms">entregas</div></div>
+    </div>
+
+    <div class="st"><i class="ti ti-calendar-week"></i> Grade de horários — Etapa 6 · 10/08–19/12/2026</div>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;min-width:560px;font-family:var(--font-sans)">
+        <thead>
+          <tr>
+            <th style="background:var(--fill-accent);color:#fff;padding:9px 8px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-align:center;font-family:var(--font-mono);width:64px;border-right:1px solid rgba(255,255,255,0.2)">HORA</th>
+            <th style="background:var(--fill-accent);color:#fff;padding:9px 8px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-align:center;font-family:var(--font-mono);border-right:1px solid rgba(255,255,255,0.2)">SEGUNDA</th>
+            <th style="background:var(--fill-accent);color:#fff;padding:9px 8px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-align:center;font-family:var(--font-mono);border-right:1px solid rgba(255,255,255,0.2)">TERÇA</th>
+            <th style="background:var(--fill-accent);color:#fff;padding:9px 8px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-align:center;font-family:var(--font-mono);border-right:1px solid rgba(255,255,255,0.2)">QUARTA</th>
+            <th style="background:var(--fill-accent);color:#fff;padding:9px 8px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-align:center;font-family:var(--font-mono);border-right:1px solid rgba(255,255,255,0.2)">QUINTA</th>
+            <th style="background:var(--fill-accent);color:#fff;padding:9px 8px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-align:center;font-family:var(--font-mono)">SEXTA</th>
+          </tr>
+        </thead>
+        <tbody id="grade-tbody">
+          <tr>
+            <td style="padding:9px 6px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);background:var(--surface-3);font-family:var(--font-mono);font-weight:600;white-space:nowrap">18:30<br>19:20</td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Teoria Geral da Prova e Decisão Penal</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Coisa Julgada, Ação Rescisória e Exec. Civil</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:var(--surface-3)"></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:var(--surface-3)"></td>
+            <td style="padding:8px;border-top:1px solid var(--border);background:#f0f4ff"><span class="aula-chip" style="--c:#6b4ba0;--bg:#ede4f8">Direito de Família</span></td>
+          </tr>
+          <tr>
+            <td style="padding:9px 6px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);background:var(--surface-3);font-family:var(--font-mono);font-weight:600;white-space:nowrap">19:20<br>20:10</td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Teoria Geral da Prova e Decisão Penal</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Coisa Julgada, Ação Rescisória e Exec. Civil</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fffbf0"><span class="aula-chip" style="--c:#a05b17;--bg:#fdefd6">Projetos Empreendedores</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#f0f4ff"><span class="aula-chip" style="--c:#6b4ba0;--bg:#ede4f8">Direito de Família</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);background:#edfbf0"><span class="aula-chip" style="--c:#1f7a46;--bg:#d4f4e0">Direito da Inovação</span></td>
+          </tr>
+          <tr>
+            <td style="padding:9px 6px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);background:var(--surface-3);font-family:var(--font-mono);font-weight:600;white-space:nowrap">20:10<br>21:00</td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Teoria Geral da Prova e Decisão Penal</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Coisa Julgada, Ação Rescisória e Exec. Civil</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fffbf0"><span class="aula-chip" style="--c:#a05b17;--bg:#fdefd6">Projetos Empreendedores</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#f0f4ff"><span class="aula-chip" style="--c:#6b4ba0;--bg:#ede4f8">Direito de Família</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);background:#edfbf0"><span class="aula-chip" style="--c:#1f7a46;--bg:#d4f4e0">Direito da Inovação</span></td>
+          </tr>
+          <tr>
+            <td style="padding:9px 6px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);background:var(--surface-3);font-family:var(--font-mono);font-weight:600;white-space:nowrap">21:10<br>22:00</td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Teoria Geral da Prova e Decisão Penal</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fdf4ff"><span class="aula-chip" style="--c:#7a3aaa;--bg:#eddff8">Crimes contra a Adm. Pública e Fé Pública</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fff6ed"><span class="aula-chip" style="--c:#8c4a10;--bg:#fde0c0">Direito Individual do Trabalho</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#f0f4ff"><span class="aula-chip" style="--c:#6b4ba0;--bg:#ede4f8">Direito de Família</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);background:#fff0f0"><span class="aula-chip" style="--c:#ad0000;--bg:#fdd">Ato Adm., Controle da Adm. Pública e Resp. Civil do Estado</span></td>
+          </tr>
+          <tr>
+            <td style="padding:9px 6px;font-size:10px;color:var(--text-muted);text-align:center;border-top:1px solid var(--border);background:var(--surface-3);font-family:var(--font-mono);font-weight:600;white-space:nowrap">22:00<br>22:50</td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fef2f2"><span class="aula-chip" style="--c:#ad0000;--bg:#fde8e8">Coisa Julgada, Ação Rescisória e Exec. Civil</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fdf4ff"><span class="aula-chip" style="--c:#7a3aaa;--bg:#eddff8">Crimes contra a Adm. Pública e Fé Pública</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:#fff6ed"><span class="aula-chip" style="--c:#8c4a10;--bg:#fde0c0">Direito Individual do Trabalho</span></td>
+            <td style="padding:8px;border-top:1px solid var(--border);border-right:1px solid var(--border);background:var(--surface-3)"></td>
+            <td style="padding:8px;border-top:1px solid var(--border);background:#fff0f0"><span class="aula-chip" style="--c:#ad0000;--bg:#fdd">Ato Adm., Controle da Adm. Pública e Resp. Civil do Estado</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="st"><i class="ti ti-clock"></i> Próximos eventos</div>
+    <div id="ov-prox"></div>
+    <div class="st"><i class="ti ti-chart-bar"></i> Progresso das apostilas — semestre ativo</div>
+    <div id="ov-ap"></div>
+    <div class="st"><i class="ti ti-trophy"></i> Progresso geral do curso</div>
+    <div id="ov-curso"></div>
+  </div>
+
+  <div class="pane" id="pane-agenda">
+    <div class="fr">
+      <div class="fg" style="flex:2;min-width:140px"><label>Título</label><input id="ev-t" placeholder="Ex: P1 Direito de Família"></div>
+      <div class="fg"><label>Disciplina</label><select id="ev-d"><option value="">— —</option></select></div>
+      <div class="fg"><label>Tipo</label>
+        <select id="ev-tp">
+          <option value="prova">Prova</option>
+          <option value="apostila_inicio">Início — fazer apostila</option>
+          <option value="apostila_fim">Prazo — apostila pronta</option>
+          <option value="revisao">Semana de revisão</option>
+          <option value="entrega">Entrega de trabalho</option>
+          <option value="seminario">Seminário</option>
+          <option value="ic_prazo">IC — prazo/entrega</option>
+          <option value="atividade">Atividade</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Data</label><input type="date" id="ev-dt"></div>
+      <div class="fg" style="flex:2;min-width:160px"><label>Observações / conteúdo <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label><input id="ev-obs" placeholder="Ex: Matéria da N1 — caps. 1-5, questões dissertativas…"></div>
+      <button class="btn btn-ac" onclick="addEv()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div style="display:flex;gap:4px;margin-bottom:0.85rem;flex-wrap:wrap" id="ev-filtros">
+      <button class="stab active" onclick="filterEv('todos',this)">Todos</button>
+      <button class="stab" onclick="filterEv('prova',this)">Provas</button>
+      <button class="stab" onclick="filterEv('apostila',this)">Apostilas</button>
+      <button class="stab" onclick="filterEv('revisao',this)">Revisões</button>
+      <button class="stab" onclick="filterEv('entrega',this)">Entregas</button>
+      <button class="stab" onclick="filterEv('ic_prazo',this)">IC</button>
+    </div>
+    <div id="lista-ev"></div>
+  </div>
+
+  <div class="pane" id="pane-apostilas">
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.85rem">Ciclo por disciplina: <strong>não iniciada → fazendo</strong> (consolidando anotações, slides, doutrina e gravações) <strong>→ pronta → revisada na semana da prova</strong>.</p>
+    <div class="ss" id="sem-ap-sel"></div>
+    <div id="lista-ap"></div>
+  </div>
+
+  <!-- NOTAS & SIMULADOR -->
+  <div class="pane" id="pane-notas">
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem">Cadastre as avaliações de cada disciplina com nome, peso e unidade (N1 ou N2). Digite a nota obtida ou deixe em branco para simular. Média final = (N1 + N2) ÷ 2 ≥ 6.</p>
+
+    <!-- Seletor de disciplina -->
+    <div class="fr" style="align-items:center">
+      <div class="fg" style="flex:2"><label>Disciplina</label><select id="nt-disc" onchange="renderNotas()"><option value="">— selecione —</option></select></div>
+      <div class="fg"><label>Avaliação</label><input id="nt-nome" placeholder="Ex: Prova P1"></div>
+      <div class="fg" style="max-width:90px"><label>Unidade</label>
+        <select id="nt-unid"><option value="N1">N1</option><option value="N2">N2</option></select>
+      </div>
+      <div class="fg" style="max-width:80px"><label>Peso (%)</label><input id="nt-peso" type="number" min="1" max="100" placeholder="Ex: 60"></div>
+      <div class="fg" style="max-width:80px"><label>Nota</label><input id="nt-nota" type="number" min="0" max="10" step="0.1" placeholder="0–10"></div>
+      <button class="btn btn-ac" onclick="addAvaliacao()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+
+    <div id="notas-painel"></div>
+  </div>
+
+  <!-- IMPORTAR PLANO IA -->
+  <div class="pane" id="pane-importar">
+    <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:1.25rem;padding:1rem 1.1rem;background:var(--bg-success);border:1px solid var(--border-success);border-radius:11px">
+      <i class="ti ti-sparkles" style="font-size:22px;color:var(--text-success);flex-shrink:0;margin-top:1px"></i>
+      <div>
+        <div style="font-weight:700;font-size:14px;color:var(--text-success);margin-bottom:3px">Importação inteligente via IA</div>
+        <div style="font-size:13px;color:var(--text-secondary)">Suba qualquer PDF com informações úteis para o semestre — plano de aula, cronograma, edital de prova, lista de leituras, roteiro de trabalho, regulamento, ou qualquer outro documento. A IA extrai o que for relevante e distribui nas abas certas. Você revisa tudo antes de confirmar.</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Upload -->
+    <div id="imp-step1">
+      <div class="st" style="margin-top:0"><i class="ti ti-upload"></i> Passo 1 — Enviar o PDF</div>
+      <div class="fr" style="flex-direction:column;align-items:stretch;gap:12px">
+        <div class="fg"><label>Disciplina</label><select id="imp-disc"><option value="">— selecione a disciplina —</option></select></div>
+        <div style="border:2px dashed var(--border-strong);border-radius:10px;padding:2rem;text-align:center;cursor:pointer;transition:border-color .15s" id="imp-dropzone" onclick="document.getElementById('imp-file').click()" ondragover="event.preventDefault();this.style.borderColor='var(--fill-accent)'" ondragleave="this.style.borderColor=''" ondrop="handleDrop(event)">
+          <i class="ti ti-file-type-pdf" style="font-size:40px;color:var(--fill-accent);display:block;margin-bottom:10px"></i>
+          <div style="font-weight:600;font-size:14px;color:var(--text-primary)">Clique ou arraste o PDF aqui</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Plano de aula, cronograma, edital, lista de leituras, roteiro de trabalho…</div>
+          <input type="file" id="imp-file" accept=".pdf" style="display:none" onchange="handleFileSelect(event)">
+        </div>
+        <div id="imp-file-info" style="display:none" class="card" style="padding:10px 14px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <i class="ti ti-file-type-pdf" style="font-size:24px;color:var(--fill-accent)"></i>
+            <div style="flex:1">
+              <div id="imp-file-name" style="font-weight:600;font-size:13px"></div>
+              <div id="imp-file-size" style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)"></div>
+            </div>
+            <button class="btn btn-d" onclick="clearFile()"><i class="ti ti-x"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-ac" id="imp-btn-analisar" onclick="analisarPlano()" style="display:none;align-items:center;gap:6px;justify-content:center">
+          <i class="ti ti-sparkles"></i> Analisar com IA
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Loading -->
+    <div id="imp-step2" style="display:none;text-align:center;padding:3rem 1rem">
+      <div style="width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--fill-accent);border-radius:50%;animation:spin 0.9s linear infinite;margin:0 auto 16px"></div>
+      <div style="font-weight:600;font-size:15px;color:var(--text-primary)" id="imp-loading-msg">Lendo o PDF...</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Pode levar alguns segundos</div>
+    </div>
+
+    <!-- STEP 3: Revisão -->
+    <div id="imp-step3" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+        <div class="st" style="margin:0"><i class="ti ti-list-check"></i> Passo 2 — Revisar e confirmar</div>
+        <div style="display:flex;gap:7px">
+          <button class="btn" onclick="voltarStep1()"><i class="ti ti-arrow-left"></i> Voltar</button>
+          <button class="btn btn-ac" onclick="confirmarImportacao()" style="display:flex;align-items:center;gap:5px"><i class="ti ti-check"></i> Salvar selecionados</button>
+        </div>
+      </div>
+      <div id="imp-revisao"></div>
+    </div>
+
+    <!-- STEP 4: Sucesso -->
+    <div id="imp-step4" style="display:none;text-align:center;padding:2.5rem 1rem">
+      <i class="ti ti-circle-check" style="font-size:52px;color:var(--text-success);display:block;margin-bottom:14px"></i>
+      <div style="font-weight:700;font-size:18px;color:var(--text-primary);margin-bottom:6px">Importação concluída!</div>
+      <div id="imp-sucesso-msg" style="font-size:13px;color:var(--text-secondary);margin-bottom:20px"></div>
+      <button class="btn btn-ac" onclick="novaImportacao()" style="display:inline-flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Importar outro plano</button>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-leituras">
+    <div class="fr">
+      <div class="fg" style="flex:2;min-width:140px"><label>Texto / capítulo</label><input id="le-t" placeholder="Cap. 5 — Contratos"></div>
+      <div class="fg"><label>Disciplina</label><select id="le-d"><option value="">— —</option></select></div>
+      <div class="fg"><label>Prazo</label><input type="date" id="le-pr"></div>
+      <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="le-lk" placeholder="https://1drv.ms/..."></div>
+      <button class="btn btn-ac" onclick="addLeit()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div id="lista-le"></div>
+  </div>
+
+  <div class="pane" id="pane-trabalhos">
+    <div class="fr">
+      <div class="fg" style="flex:2;min-width:140px"><label>Título</label><input id="tr-t" placeholder="Ex: Fichamento Kelsen"></div>
+      <div class="fg"><label>Disciplina</label><select id="tr-d"><option value="">— —</option></select></div>
+      <div class="fg"><label>Status</label>
+        <select id="tr-s">
+          <option value="nao_iniciado">Não iniciado</option>
+          <option value="em_andamento">Em andamento</option>
+          <option value="revisao">Em revisão</option>
+          <option value="entregue">Entregue</option>
+        </select>
+      </div>
+      <div class="fg"><label>Prazo</label><input type="date" id="tr-pr"></div>
+      <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="tr-lk" placeholder="https://1drv.ms/..."></div>
+      <button class="btn btn-ac" onclick="addTrab()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div id="lista-tr"></div>
+  </div>
+
+  <div class="pane" id="pane-ic">
+    <div class="st" style="margin-top:0"><i class="ti ti-flask"></i> Projeto de IC</div>
+    <div class="card" id="ic-projeto-card">
+      <div id="ic-proj-view"></div>
+      <div id="ic-proj-form" style="display:none">
+        <div class="fr" style="margin-bottom:0;padding:0;background:transparent;border:none">
+          <div class="fg" style="flex:2;min-width:140px"><label>Título do projeto</label><input id="ic-pt" placeholder="Ex: Trajetória sancionadora e compliance efetivo"></div>
+          <div class="fg"><label>Orientador(a)</label><input id="ic-po" placeholder="Prof. Dr. ..."></div>
+          <div class="fg"><label>Tipo</label>
+            <select id="ic-ptp">
+              <option value="PIBIC">PIBIC</option>
+              <option value="PIBITI">PIBITI</option>
+              <option value="Voluntária">Voluntária</option>
+              <option value="Outra">Outra</option>
+            </select>
+          </div>
+          <div class="fg"><label>Início</label><input type="date" id="ic-pi"></div>
+          <div class="fg"><label>Fim previsto</label><input type="date" id="ic-pf"></div>
+        </div>
+        <div class="fr" style="margin-bottom:0;padding:0;background:transparent;border:none;margin-top:6px">
+          <div class="fg" style="flex:3"><label>Descrição / objeto de pesquisa</label><textarea id="ic-pd" placeholder="Descreva brevemente o objeto de pesquisa..."></textarea></div>
+          <div class="fg"><label>Link OneDrive (pasta IC)</label><input id="ic-plk" placeholder="https://1drv.ms/..."></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn btn-ac" onclick="saveIcProjeto()" style="display:flex;align-items:center;gap:5px"><i class="ti ti-device-floppy"></i> Salvar projeto</button>
+          <button class="btn" onclick="cancelIcForm()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="st"><i class="ti ti-list-check"></i> Fases e entregas</div>
+    <div class="fr">
+      <div class="fg" style="flex:2;min-width:140px"><label>Descrição da fase / entrega</label><input id="ic-ft" placeholder="Ex: Relatório parcial — PIBIC"></div>
+      <div class="fg"><label>Tipo</label>
+        <select id="ic-ftp">
+          <option value="relatorio_parcial">Relatório parcial</option>
+          <option value="relatorio_final">Relatório final</option>
+          <option value="fichamento">Fichamento</option>
+          <option value="coleta_dados">Coleta de dados</option>
+          <option value="analise">Análise / escrita</option>
+          <option value="apresentacao">Apresentação / congresso</option>
+          <option value="submissao">Submissão de artigo</option>
+          <option value="orientacao">Reunião de orientação</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Prazo</label><input type="date" id="ic-fdt"></div>
+      <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="ic-flk" placeholder="https://1drv.ms/..."></div>
+      <button class="btn btn-ac" onclick="addIcFase()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div id="lista-ic-fases"></div>
+
+    <div class="st"><i class="ti ti-bookmarks"></i> Fichamentos e leituras de IC</div>
+    <div class="fr">
+      <div class="fg" style="flex:2;min-width:140px"><label>Obra / texto</label><input id="ic-lich-t" placeholder="Ex: COMPARATO, F. K. — A afirmação histórica..."></div>
+      <div class="fg"><label>Status</label>
+        <select id="ic-lich-s">
+          <option value="pendente">Pendente</option>
+          <option value="lendo">Lendo</option>
+          <option value="fichado">Fichado</option>
+        </select>
+      </div>
+      <div class="fg" style="flex:1.5"><label>Link do fichamento (OneDrive)</label><input id="ic-lich-lk" placeholder="https://1drv.ms/..."></div>
+      <button class="btn btn-ac" onclick="addIcLeit()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+    <div id="lista-ic-leit"></div>
+  </div>
+
+  <div class="pane" id="pane-materiais">
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.85rem">Links para pastas e arquivos no OneDrive, por disciplina. <a href="https://mackenzie365-my.sharepoint.com/:f:/g/personal/10434461_mackenzista_com_br/IgAnQJdV-CdnQZqAd7xL2ZTcAVQBXWAgst7hwLqla82PY7Y?e=jsTyyB" target="_blank" class="lo">Abrir pasta raiz <i class="ti ti-external-link"></i></a></p>
+    <div class="ss" id="sem-mat-sel"></div>
+    <div id="lista-mat"></div>
+    <div style="margin-top:0.65rem">
+      <button class="btn" onclick="toggleMatForm()"><i class="ti ti-plus"></i> Adicionar link</button>
+    </div>
+    <div id="form-mat" style="display:none;margin-top:0.65rem">
+      <div class="fr">
+        <div class="fg"><label>Disciplina</label><select id="mat-d"><option value="">— —</option></select></div>
+        <div class="fg"><label>Tipo</label>
+          <select id="mat-tp">
+            <option value="anotacoes">Anotações de aula</option>
+            <option value="slides">Slides do professor</option>
+            <option value="doutrina">Doutrina / leitura</option>
+            <option value="gravacao">Gravação de aula</option>
+            <option value="apostila">Apostila gerada</option>
+            <option value="provas">Provas antigas</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+        <div class="fg" style="flex:2"><label>Link OneDrive</label><input id="mat-lk" placeholder="https://1drv.ms/..."></div>
+        <div class="fg"><label>Descrição</label><input id="mat-desc" placeholder="Ex: Slides semanas 3-6"></div>
+        <button class="btn btn-ac" onclick="addMat()" style="align-self:flex-end;display:flex;align-items:center;gap:5px"><i class="ti ti-device-floppy"></i> Salvar</button>
+        <button class="btn" onclick="toggleMatForm()" style="align-self:flex-end">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-disciplinas">
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.85rem">Visão por etapa. Registre nota, faltas e acompanhe o status da apostila de cada matéria.</p>
+    <div class="ss" id="sem-disc-sel"></div>
+    <div id="lista-disc"></div>
+  </div>
+
+  <div class="pane" id="pane-config">
+    <div class="st"><i class="ti ti-adjustments"></i> Semestre ativo (painel principal)</div>
+    <div class="card">
+      <div class="cr">
+        <span style="font-size:14px">Etapa exibida na visão geral</span>
+        <select class="ssel" id="cfg-sem" onchange="setSemAtivo(parseInt(this.value))">
+          <option value="6">Etapa 6</option><option value="7">Etapa 7</option><option value="8">Etapa 8</option><option value="9">Etapa 9</option><option value="10">Etapa 10</option>
+        </select>
+      </div>
+    </div>
+    <div class="st"><i class="ti ti-cloud-download"></i> Backup dos dados</div>
+    <div class="card">
+      <div class="cr" style="flex-wrap:wrap;gap:8px">
+        <span style="font-size:13px;color:var(--text-secondary)">Exporta todos os dados como JSON (backup ou transferência para outro computador).</span>
+        <button class="btn" onclick="exportData()"><i class="ti ti-download"></i> Exportar JSON</button>
+      </div>
+      <div class="cr" style="flex-wrap:wrap;gap:8px;margin-top:8px">
+        <span style="font-size:13px;color:var(--text-secondary)">Importar um backup JSON exportado anteriormente.</span>
+        <label class="btn" style="cursor:pointer">
+          <i class="ti ti-upload"></i> Importar JSON
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+        </label>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem;padding-top:0.85rem;border-top:0.5px solid var(--border)">
+      <div class="st"><i class="ti ti-alert-triangle"></i> Zona de risco</div>
+      <button class="btn btn-d" style="font-size:13px;padding:5px 12px" onclick="resetAll()">Limpar todos os dados</button>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:5px">Remove eventos, leituras, trabalhos, materiais, IC e status de apostilas. As disciplinas permanecem.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const ETAPAS={
+  6:[
+    {cod:'ENEX53596',nome:'Ato Adm., Controle da Adm. Pública e Resp. Civil do Estado',abrev:'ATO ADM'},
+    {cod:'ENEX53592',nome:'Coisa Julgada, Ação Rescisória e Execução Civil',abrev:'COISA JUL'},
+    {cod:'ENEX53594',nome:'Crimes contra a Adm. Pública e Fé Pública',abrev:'CRIMES ADM'},
+    {cod:'ENEX50235',nome:'Direito da Inovação',abrev:'D. INOVAÇ'},
+    {cod:'ENEX53593',nome:'Direito de Família',abrev:'D. FAMÍLIA'},
+    {cod:'ENEX53759',nome:'Direito Individual do Trabalho',abrev:'D. TRAB I'},
+    {cod:'ENUN51121',nome:'Projetos Empreendedores',abrev:'PROJ EMP'},
+    {cod:'ENEX53758',nome:'Teoria Geral da Prova e Decisão Penal',abrev:'PROVA PEN'}
+  ],
+  7:[
+    {cod:'ENEX53760',nome:'Agentes, Contratações e Serviços Públicos',abrev:'AGENT PUB'},
+    {cod:'ENEX53600',nome:'Direito Coletivo do Trabalho',abrev:'D. TRAB COL'},
+    {cod:'ENEX53599',nome:'Direito da Seguridade Social',abrev:'SEGUR SOC'},
+    {cod:'ENEX53604',nome:'Direito das Sucessões',abrev:'SUCESS'},
+    {cod:'ENEX53762',nome:'Legislação Penal Especial',abrev:'LEG PEN ESP'},
+    {cod:'PRAT53764',nome:'Prática Cível',abrev:'PRAT CÍV'},
+    {cod:'PRAT53763',nome:'Prática Penal',abrev:'PRAT PEN'},
+    {cod:'ENEX50859',nome:'Procedimentos Especiais e Tutelas Provisórias',abrev:'PROC ESP'},
+    {cod:'ENEX50984',nome:'Recursos e Execução da Sentença Penal',abrev:'REC PEN'},
+    {cod:'ENEX53761',nome:'Sistema Tributário Constitucional',abrev:'SIS TRIB'}
+  ],
+  8:[
+    {cod:'ENEX50082',nome:'Biodireito',abrev:'BIODIR'},
+    {cod:'ENEX50231',nome:'Direito Ambiental',abrev:'D. AMB'},
+    {cod:'ENEX50247',nome:'Direito Eleitoral',abrev:'D. ELEIT'},
+    {cod:'ENEX53609',nome:'Direito Processual do Trabalho',abrev:'PROC TRAB'},
+    {cod:'ENEX53765',nome:'Ética Profissional',abrev:'ÉTICA'},
+    {cod:'ENEX53766',nome:'Falência e Recuperação Judicial',abrev:'FALÊNCIA'},
+    {cod:'PRAT53768',nome:'Prática da Seguridade Social',abrev:'PRAT SEG'},
+    {cod:'PRAT54053',nome:'Prática Trabalhista',abrev:'PRAT TRAB'},
+    {cod:'ENEX53610',nome:'Relações Estatais, Bens e Intervenções',abrev:'REL EST'},
+    {cod:'ENEX53767',nome:'Teoria Geral da Obrigação Tributária',abrev:'OBRIG TRIB'}
+  ],
+  9:[
+    {cod:'ENEX53773',nome:'Defesa dos Interesses Coletivos e Difusos em Juízo',abrev:'INT COLET'},
+    {cod:'ENEX53770',nome:'Direito Concorrencial',abrev:'D. CONCORR'},
+    {cod:'ENEX53774',nome:'Direito Digital e Proteção de Dados Pessoais',abrev:'LGPD'},
+    {cod:'ENEX50243',nome:'Direito do Consumidor',abrev:'D. CONS'},
+    {cod:'ENEX53771',nome:'Direito Financeiro',abrev:'D. FINANC'},
+    {cod:'ENEX53584',nome:'Direito Internacional Econômico',abrev:'D. INT ECO'},
+    {cod:'ENEX53775',nome:'Meios Adequados de Solução de Conflitos',abrev:'MASC'},
+    {cod:'PRAT53769',nome:'Prática do Processo Tributário Adm. e Judicial',abrev:'PRAT TRIB'},
+    {cod:'ENEX53772',nome:'Psicologia Jurídica',abrev:'PSIC JUR'},
+    {cod:'ORTC51136',nome:'Trabalho de Conclusão de Curso I',abrev:'TCC I'}
+  ],
+  10:[
+    {cod:'ENEX53776',nome:'Compliance, Governança Corporativa e Sustentabilidade',abrev:'COMPLIANCE'},
+    {cod:'ENEX53791',nome:'Conflitos Societários e suas Repercussões Empresariais',abrev:'CONFL SOC'},
+    {cod:'ENEX53788',nome:'Estruturação de Operações Financeiras e M&A',abrev:'OP FINANC'},
+    {cod:'ENEX53786',nome:'Justiça Penal Consensual',abrev:'JUS PEN'},
+    {cod:'ENEX53787',nome:'Legal Opinion',abrev:'LEGAL OP'},
+    {cod:'ENEX51308',nome:'Mercado de Capitais e Finanças da Economia',abrev:'MERC CAP'},
+    {cod:'ENEX53777',nome:'Planejamento Tributário e Sucessório',abrev:'PLAN TRIB'},
+    {cod:'ORTC51137',nome:'Trabalho de Conclusão de Curso II',abrev:'TCC II'}
+  ]
+};
+
+const COLORS=['#378ADD','#1D9E75','#D85A30','#BA7517','#D4537E','#533AB7','#639922','#A32D2D','#0F6E56','#993556','#185FA5','#3B6D11'];
+const AP_LBL={nao_iniciada:'Não iniciada',fazendo:'Fazendo',pronta:'Pronta',revisada:'Revisada'};
+const TR_LBL={nao_iniciado:'Não iniciado',em_andamento:'Em andamento',revisao:'Em revisão',entregue:'Entregue'};
+const MAT_LBL={anotacoes:'Anotações',slides:'Slides',doutrina:'Doutrina',gravacao:'Gravação',apostila:'Apostila',provas:'Provas antigas',outros:'Outros'};
+const EV_LBL={prova:'Prova',apostila_inicio:'Início apostila',apostila_fim:'Prazo apostila',revisao:'Revisão',entrega:'Entrega',seminario:'Seminário',ic_prazo:'IC — prazo',atividade:'Atividade',outro:'Outro'};
+const IC_FASE_LBL={relatorio_parcial:'Relatório parcial',relatorio_final:'Relatório final',fichamento:'Fichamento',coleta_dados:'Coleta de dados',analise:'Análise / escrita',apresentacao:'Apresentação',submissao:'Submissão de artigo',orientacao:'Reunião de orientação',outro:'Outro'};
+
+function ld(k,d){try{const v=localStorage.getItem('mack3_'+k);return v!==null?JSON.parse(v):d}catch{return d}}
+function sv(k,v){try{localStorage.setItem('mack3_'+k,JSON.stringify(v))}catch{}}
+function illo(kind){
+  const ic={
+    calendar:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="9" y="13" width="38" height="33" rx="4" stroke="#ad0000" stroke-width="2"/><path d="M9 22h38" stroke="#ad0000" stroke-width="2"/><path d="M18 9v8M38 9v8" stroke="#ad0000" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="30" r="2" fill="#ad0000" opacity=".5"/><circle cx="28" cy="30" r="2" fill="#ad0000" opacity=".5"/><circle cx="37" cy="30" r="2" fill="#ad0000" opacity=".5"/><circle cx="19" cy="38" r="2" fill="#ad0000" opacity=".5"/><circle cx="28" cy="38" r="2" fill="#ad0000"/></svg>',
+    book:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><path d="M28 16c-4-3-11-4-17-2v28c6-2 13-1 17 2 4-3 11-4 17-2V14c-6-2-13-1-17 2z" stroke="#ad0000" stroke-width="2" stroke-linejoin="round"/><path d="M28 16v28" stroke="#ad0000" stroke-width="2"/><path d="M15 21h7M15 27h7M34 21h7M34 27h7" stroke="#ad0000" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>',
+    task:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="13" y="10" width="30" height="38" rx="3" stroke="#ad0000" stroke-width="2"/><path d="M22 10v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2" stroke="#ad0000" stroke-width="2"/><path d="M19 26l4 4 9-9" stroke="#ad0000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 38h18" stroke="#ad0000" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg>',
+    folder:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><path d="M8 16a3 3 0 0 1 3-3h11l4 5h21a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V16z" stroke="#ad0000" stroke-width="2" stroke-linejoin="round"/><path d="M16 30l5 5 9-10" stroke="#ad0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg>',
+    school:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><path d="M28 12L6 21l22 9 22-9-22-9z" stroke="#ad0000" stroke-width="2" stroke-linejoin="round"/><path d="M16 25v11c0 3 5 6 12 6s12-3 12-6V25" stroke="#ad0000" stroke-width="2"/><path d="M50 21v12" stroke="#ad0000" stroke-width="2" stroke-linecap="round"/></svg>',
+    flask:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><path d="M23 8h10M25 8v14l-12 19a4 4 0 0 0 3.5 6h23a4 4 0 0 0 3.5-6L31 22V8" stroke="#ad0000" stroke-width="2" stroke-linejoin="round"/><path d="M19 36h18" stroke="#ad0000" stroke-width="1.8" opacity=".5"/><circle cx="24" cy="42" r="1.6" fill="#ad0000" opacity=".6"/><circle cx="32" cy="40" r="1.2" fill="#ad0000" opacity=".5"/></svg>'
+  };
+  return ic[kind]||ic.folder;
+}
+
+let S={
+  semAtivo:ld('sa',6),
+  semAp:ld('sa',6),semMat:ld('sa',6),semDisc:ld('sa',6),
+  evF:'todos',
+  ev:ld('ev',[]),le:ld('le',[]),tr:ld('tr',[]),mat:ld('mat',[]),
+  ap:ld('ap',{}),
+  disc_meta:ld('dm',{}),
+  icProjeto:ld('icp',null),
+  icFases:ld('icf',[]),
+  icLeit:ld('icl',[]),
+  notas:ld('notas',{})
+};
+
+
+function allDiscs(){const a=[];[6,7,8,9,10].forEach(e=>ETAPAS[e].forEach(d=>a.push({...d,etapa:e})));return a;}
+function dcol(nome){const a=allDiscs();const i=a.findIndex(d=>d.nome===nome);return COLORS[Math.max(0,i)%COLORS.length];}
+function etapaDiscs(e){return ETAPAS[e]||[];}
+function fd(s){if(!s)return'';const[y,m,d]=s.split('-');return`${d}/${m}/${y}`}
+function du(s){if(!s)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(s+'T00:00:00')-t)/86400000)}
+function utag(days){
+  if(days===null)return'<span class="tag t-gr">sem prazo</span>';
+  if(days<0)return'<span class="tag t-r">vencido</span>';
+  if(days===0)return'<span class="tag t-r">hoje</span>';
+  if(days<=3)return`<span class="tag t-r">${days}d</span>`;
+  if(days<=7)return`<span class="tag t-a">${days}d</span>`;
+  return`<span class="tag t-g">${days}d</span>`;
+}
+function apPill(st){
+  const c={nao_iniciada:'ap-n',fazendo:'ap-f',pronta:'ap-p',revisada:'ap-r'};
+  const ic={nao_iniciada:'ti-circle',fazendo:'ti-pencil',pronta:'ti-check',revisada:'ti-star'};
+  return`<span class="apill ${c[st]||'ap-n'}"><i class="ti ${ic[st]||'ti-circle'}"></i> ${AP_LBL[st]||st}</span>`;
+}
+function apSt(cod){return S.ap[cod]||'nao_iniciada';}
+function setApSt(cod,v){S.ap[cod]=v;saveAll();renderAp();renderOV();}
+
+function showPane(id){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  const tb=document.getElementById('tab-'+id);if(tb)tb.classList.add('active');
+  renderAll();
+}
+
+function fillSels(){
+  ['ev-d','le-d','tr-d','mat-d'].forEach(id=>{
+    const s=document.getElementById(id);if(!s)return;
+    const cur=s.value;s.innerHTML='<option value="">— —</option>';
+    [6,7,8,9,10].forEach(e=>{
+      const og=document.createElement('optgroup');og.label=`Etapa ${e}`;
+      ETAPAS[e].forEach(d=>{const op=document.createElement('option');op.value=d.nome;op.textContent=d.abrev;og.appendChild(op)});
+      s.appendChild(og);
+    });
+    s.value=cur;
+  });
+}
+
+function semSel(field,cur){
+  return[6,7,8,9,10].map(e=>`<button class="sb${cur==e?' active':''}" onclick="setSF('${field}',${e},this)">${e}º sem</button>`).join('');
+}
+function setSF(f,v,btn){S[f]=v;btn.closest('.ss').querySelectorAll('.sb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAll();}
+function setSemAtivo(v){S.semAtivo=v;saveAll();const s=document.getElementById('cfg-sem');if(s)s.value=v;renderAll();}
+
+function addEv(){
+  const t=document.getElementById('ev-t').value.trim(),d=document.getElementById('ev-d').value,tp=document.getElementById('ev-tp').value,dt=document.getElementById('ev-dt').value,obs=document.getElementById('ev-obs').value.trim();
+  if(!t||!dt)return;
+  S.ev.push({id:Date.now(),titulo:t,disc:d,tipo:tp,data:dt,obs});
+  document.getElementById('ev-t').value='';document.getElementById('ev-obs').value='';
+  saveAll();renderEv();renderOV();
+}
+function delEv(id){S.ev=S.ev.filter(e=>e.id!==id);saveAll();renderEv();renderOV();}
+function filterEv(f,btn){S.evF=f;document.querySelectorAll('#ev-filtros .stab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderEv();}
+function renderEv(){
+  const el=document.getElementById('lista-ev');if(!el)return;
+  let evs=[...S.ev].sort((a,b)=>a.data.localeCompare(b.data));
+  if(S.evF!=='todos')evs=evs.filter(e=>S.evF==='apostila'?e.tipo.startsWith('apostila'):e.tipo===S.evF);
+  const up=evs.filter(e=>du(e.data)>=0),past=evs.filter(e=>du(e.data)<0);
+  let h='';
+  if(!evs.length)h=`<div class="emp">${illo('calendar')}Nenhum evento.</div>`;
+  else{
+    if(up.length){h+='<div class="st"><i class="ti ti-arrow-right"></i> Próximos</div>'+up.map(evCard).join('');}
+    if(past.length){h+='<div class="st" style="color:var(--text-muted)"><i class="ti ti-history" style="color:var(--text-muted)"></i> Passados</div>'+past.map(evCard).join('');}
+  }
+  el.innerHTML=h;
+}
+function evCard(e){
+  const days=du(e.data);
+  const isAp=e.tipo.startsWith('apostila'),isRev=e.tipo==='revisao',isIC=e.tipo==='ic_prazo',isProva=e.tipo==='prova';
+  const bl=isAp?'var(--border-warning)':isRev?'var(--border-accent)':isIC?'var(--border-pro)':isProva?'var(--border-danger)':'var(--border)';
+  const evIc={prova:'ti-alert-circle',apostila_inicio:'ti-pencil',apostila_fim:'ti-notebook',revisao:'ti-repeat',entrega:'ti-send',seminario:'ti-presentation',ic_prazo:'ti-flask',atividade:'ti-clipboard',outro:'ti-dots'}[e.tipo]||'ti-dots';
+  const evClr=isProva?'var(--text-danger)':isAp?'var(--text-warning)':isRev?'var(--text-accent)':isIC?'var(--text-pro)':'var(--text-muted)';
+  const evBg=isProva?'var(--bg-danger)':isAp?'var(--bg-warning)':isRev?'var(--bg-accent)':isIC?'var(--bg-pro)':'var(--surface-3)';
+  const tipoOpts=['prova','apostila_inicio','apostila_fim','revisao','entrega','seminario','ic_prazo','atividade','outro'].map(tp=>`<option value="${tp}" ${e.tipo===tp?'selected':''}>${EV_LBL[tp]||tp}</option>`).join('');
+  const discOpts='<option value="">— —</option>'+[6,7,8,9,10].flatMap(et=>ETAPAS[et].map(d=>`<option value="${d.nome}" ${e.disc===d.nome?'selected':''}>${d.abrev}</option>`)).join('');
+  const obsEsc=(e.obs||'').replace(/"/g,'&quot;');
+  return`<div class="card" id="evc-${e.id}" style="border-left:3px solid ${bl}">
+    <div class="cr" id="evv-${e.id}">
+      <div style="display:flex;align-items:flex-start;gap:10px;flex:1">
+        <span style="width:28px;height:28px;border-radius:8px;background:${evBg};color:${evClr};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><i class="ti ${evIc}" style="font-size:14px"></i></span>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px">${e.disc?`<span class="dd" style="background:${dcol(e.disc)}"></span>`:``}${e.titulo}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:1px"><span class="tag t-gr" style="font-size:10px">${EV_LBL[e.tipo]||e.tipo}</span> ${e.disc?'· '+e.disc:''} · ${fd(e.data)}</div>
+          ${e.obs?`<div style="margin-top:6px;padding:7px 10px;background:var(--surface-3);border-radius:6px;border-left:2px solid ${bl}">
+            <div style="font-size:11px;font-weight:600;color:var(--text-muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;display:flex;align-items:center;gap:4px"><i class="ti ti-notes" style="font-size:11px"></i> Observações</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;white-space:pre-wrap">${e.obs}</div>
+          </div>`:''}
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:6px;flex-shrink:0">
+        ${utag(days)}
+        <button class="btn btn-sm" onclick="toggleEdit('ev',${e.id})" title="Editar"><i class="ti ti-pencil"></i></button>
+        <button class="btn btn-d" onclick="delEv(${e.id})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>
+    <div id="eve-${e.id}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end">
+        <div class="fg" style="flex:2;min-width:120px"><label>Título</label><input id="ev-t-${e.id}" value="${e.titulo.replace(/"/g,'&quot;')}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+        <div class="fg"><label>Disciplina</label><select id="ev-d-${e.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${discOpts}</select></div>
+        <div class="fg"><label>Tipo</label><select id="ev-tp-${e.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${tipoOpts}</select></div>
+        <div class="fg"><label>Data</label><input type="date" id="ev-dt-${e.id}" value="${e.data}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)"></div>
+      </div>
+      <div style="margin-top:7px">
+        <div class="fg" style="width:100%"><label>Observações / conteúdo da prova</label><textarea id="ev-obs-${e.id}" rows="3" placeholder="Ex: Matéria da N1 — capítulos 1-5, questões dissertativas e estudo de caso…" style="font-size:13px;padding:7px 9px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%;resize:vertical;font-family:var(--font-sans);line-height:1.5">${obsEsc}</textarea></div>
+      </div>
+      <div style="display:flex;gap:7px;margin-top:7px">
+        <button class="btn btn-ac" onclick="saveEv(${e.id})" style="display:flex;align-items:center;gap:4px"><i class="ti ti-check"></i> Salvar</button>
+        <button class="btn" onclick="toggleEdit('ev',${e.id})">Cancelar</button>
+      </div>
+    </div>
+  </div>`;
+}
+function saveEv(id){
+  const e=S.ev.find(x=>x.id===id);if(!e)return;
+  e.titulo=document.getElementById(`ev-t-${id}`).value.trim()||e.titulo;
+  e.disc=document.getElementById(`ev-d-${id}`).value;
+  e.tipo=document.getElementById(`ev-tp-${id}`).value;
+  e.data=document.getElementById(`ev-dt-${id}`).value;
+  e.obs=document.getElementById(`ev-obs-${id}`).value.trim();
+  saveAll();renderEv();renderOV();
+}
+function toggleEdit(prefix,id){
+  const editEl=document.getElementById(`${prefix}e-${id}`);
+  if(!editEl)return;
+  editEl.style.display=editEl.style.display==='none'?'block':'none';
+}
+
+function renderAp(){
+  const el=document.getElementById('lista-ap');if(!el)return;
+  const sel=document.getElementById('sem-ap-sel');if(sel)sel.innerHTML=semSel('semAp',S.semAp);
+  const ds=etapaDiscs(S.semAp);
+  if(!ds.length){el.innerHTML='<div class="emp">Nenhuma disciplina.</div>';return}
+  el.innerHTML=ds.map((d,i)=>{
+    const st=apSt(d.cod);
+    const opts=['nao_iniciada','fazendo','pronta','revisada'].map(s=>`<option value="${s}" ${st===s?'selected':''}>${AP_LBL[s]}</option>`).join('');
+    const meta=S.disc_meta[d.cod]||{};
+    const stIc={nao_iniciada:'ti-notebook',fazendo:'ti-pencil',pronta:'ti-notebook',revisada:'ti-star'}[st];
+    const stClr={nao_iniciada:'var(--text-muted)',fazendo:'var(--text-warning)',pronta:'var(--text-success)',revisada:'var(--text-pro)'}[st];
+    const stBg={nao_iniciada:'var(--surface-3)',fazendo:'var(--bg-warning)',pronta:'var(--bg-success)',revisada:'var(--bg-pro)'}[st];
+    return`<div class="card">
+      <div class="cr">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <span style="width:30px;height:30px;border-radius:8px;background:${stBg};color:${stClr};display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ${stIc}" style="font-size:15px"></i></span>
+          <div>
+            <div style="font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px"><span class="dd" style="background:${COLORS[i%COLORS.length]}"></span>${d.nome}</div>
+            <div style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px">${d.cod}${meta.prof?`<span style="display:flex;align-items:center;gap:3px;color:var(--fill-accent)"><i class="ti ti-user" style="font-size:11px"></i> ${meta.prof}</span>`:''}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end">
+          ${apPill(st)}
+          <select class="ssel" onchange="setApSt('${d.cod}',this.value)">${opts}</select>
+        </div>
+      </div>
+      <div class="cr" style="margin-top:6px;flex-wrap:wrap;gap:6px">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <label style="font-size:11px;color:var(--text-secondary)"><i class="ti ti-user" style="font-size:11px;color:var(--fill-accent)"></i> Prof.:</label>
+          <input type="text" placeholder="Nome do professor" value="${meta.prof||''}" onchange="setMeta('${d.cod}','prof',this.value)" style="width:160px;font-size:12px;padding:2px 6px;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--text-primary);font-family:var(--font-sans)">
+          <label style="font-size:11px;color:var(--text-secondary)">Nota:</label>
+          <input type="text" placeholder="—" value="${meta.nota||''}" onchange="setMeta('${d.cod}','nota',this.value)" style="width:60px;font-size:12px;padding:2px 6px;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--text-primary);font-family:var(--font-sans)">
+          <label style="font-size:11px;color:var(--text-secondary)">Faltas:</label>
+          <input type="number" min="0" placeholder="0" value="${meta.faltas||''}" onchange="setMeta('${d.cod}','faltas',this.value)" style="width:50px;font-size:12px;padding:2px 6px;border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--text-primary);font-family:var(--font-sans)">
+        </div>
+        ${meta.nota?`<span class="tag ${parseFloat(meta.nota)>=5?'t-g':'t-r'}">${parseFloat(meta.nota)>=5?'Aprovada':'Atenção'}</span>`:''}
+        ${meta.faltas&&parseInt(meta.faltas)>6?`<span class="tag t-r">${meta.faltas} faltas</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function setMeta(cod,campo,val){if(!S.disc_meta[cod])S.disc_meta[cod]={};S.disc_meta[cod][campo]=val;saveAll();}
+function profByDisc(nome){
+  const all=allDiscs();
+  const d=all.find(x=>x.nome===nome);
+  if(!d)return '';
+  return (S.disc_meta[d.cod]||{}).prof||'';
+}
+
+function addLeit(){
+  const t=document.getElementById('le-t').value.trim(),d=document.getElementById('le-d').value,pr=document.getElementById('le-pr').value,lk=document.getElementById('le-lk').value.trim();
+  if(!t)return;
+  S.le.push({id:Date.now(),titulo:t,disc:d,prazo:pr,link:lk,done:false});
+  document.getElementById('le-t').value='';document.getElementById('le-pr').value='';document.getElementById('le-lk').value='';
+  saveAll();renderLe();renderOV();
+}
+function togLeit(id){const l=S.le.find(x=>x.id===id);if(l)l.done=!l.done;saveAll();renderLe();renderOV();}
+function delLeit(id){S.le=S.le.filter(x=>x.id!==id);saveAll();renderLe();renderOV();}
+function renderLe(){
+  const el=document.getElementById('lista-le');if(!el)return;
+  const pend=S.le.filter(l=>!l.done),done=S.le.filter(l=>l.done);
+  let h='';
+  if(!S.le.length)h=`<div class="emp">${illo('book')}Nenhuma leitura.</div>`;
+  else{
+    if(pend.length)h+='<div class="st"><i class="ti ti-circle-dashed"></i> Pendentes</div>'+pend.map(lCard).join('');
+    if(done.length)h+='<div class="st" style="color:var(--text-muted)"><i class="ti ti-circle-check" style="color:var(--text-muted)"></i> Concluídas</div>'+done.map(lCard).join('');
+  }
+  el.innerHTML=h;
+}
+function lCard(l){
+  const days=du(l.prazo);
+  const discOpts='<option value="">— —</option>'+[6,7,8,9,10].flatMap(et=>ETAPAS[et].map(d=>`<option value="${d.nome}" ${l.disc===d.nome?'selected':''}>${d.abrev}</option>`)).join('');
+  return`<div class="card" id="lec-${l.id}">
+    <div class="cr" id="lev-${l.id}">
+      <label style="display:flex;align-items:center;gap:10px;flex:1;cursor:pointer">
+        <input type="checkbox" ${l.done?'checked':''} onchange="togLeit(${l.id})" style="width:14px;height:14px;accent-color:var(--fill-accent);cursor:pointer">
+        <span style="width:26px;height:26px;border-radius:7px;background:${l.done?'var(--bg-success)':'var(--bg-accent)'};color:${l.done?'var(--text-success)':'var(--text-accent)'};display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ${l.done?'ti-check':'ti-book'}" style="font-size:13px"></i></span>
+        <div>
+          <div style="font-size:14px;${l.done?'text-decoration:line-through;color:var(--text-muted)':''}"> ${l.titulo}</div>
+          <div style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap">${l.disc||'sem disciplina'}${l.prazo?' · '+fd(l.prazo):''}${l.disc&&profByDisc(l.disc)?`<span style="display:flex;align-items:center;gap:3px;color:var(--fill-accent)"><i class="ti ti-user" style="font-size:10px"></i> ${profByDisc(l.disc)}</span>`:``}</div>
+        </div>
+      </label>
+      <div style="display:flex;align-items:center;gap:6px">
+        ${l.prazo&&!l.done?utag(days):''}
+        ${l.link?`<a href="${l.link}" target="_blank" class="lo"><i class="ti ti-external-link"></i> OneDrive</a>`:''}
+        <button class="btn btn-sm" onclick="toggleEdit('le',${l.id})" title="Editar"><i class="ti ti-pencil"></i></button>
+        <button class="btn btn-d" onclick="delLeit(${l.id})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>
+    <div id="lee-${l.id}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end">
+        <div class="fg" style="flex:2;min-width:140px"><label>Título</label><input id="le-t-${l.id}" value="${l.titulo.replace(/"/g,'&quot;')}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+        <div class="fg"><label>Disciplina</label><select id="le-d-${l.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${discOpts}</select></div>
+        <div class="fg"><label>Prazo</label><input type="date" id="le-pr-${l.id}" value="${l.prazo||''}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)"></div>
+        <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="le-lk-${l.id}" value="${(l.link||'').replace(/"/g,'&quot;')}" placeholder="https://1drv.ms/..." style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+        <button class="btn btn-ac" onclick="saveLeit(${l.id})" style="display:flex;align-items:center;gap:4px;align-self:flex-end"><i class="ti ti-check"></i> Salvar</button>
+        <button class="btn" onclick="toggleEdit('le',${l.id})" style="align-self:flex-end">Cancelar</button>
+      </div>
+    </div>
+  </div>`;
+}
+function saveLeit(id){
+  const l=S.le.find(x=>x.id===id);if(!l)return;
+  l.titulo=document.getElementById(`le-t-${id}`).value.trim()||l.titulo;
+  l.disc=document.getElementById(`le-d-${id}`).value;
+  l.prazo=document.getElementById(`le-pr-${id}`).value;
+  l.link=document.getElementById(`le-lk-${id}`).value.trim();
+  saveAll();renderLe();renderOV();
+}
+
+function addTrab(){
+  const t=document.getElementById('tr-t').value.trim(),d=document.getElementById('tr-d').value,s=document.getElementById('tr-s').value,pr=document.getElementById('tr-pr').value,lk=document.getElementById('tr-lk').value.trim();
+  if(!t)return;
+  S.tr.push({id:Date.now(),titulo:t,disc:d,status:s,prazo:pr,link:lk});
+  document.getElementById('tr-t').value='';document.getElementById('tr-pr').value='';document.getElementById('tr-lk').value='';
+  saveAll();renderTr();renderOV();
+}
+function setTrSt(id,v){const t=S.tr.find(x=>x.id===id);if(t)t.status=v;saveAll();renderTr();renderOV();}
+function delTrab(id){S.tr=S.tr.filter(x=>x.id!==id);saveAll();renderTr();renderOV();}
+function renderTr(){
+  const el=document.getElementById('lista-tr');if(!el)return;
+  const act=S.tr.filter(t=>t.status!=='entregue'),done=S.tr.filter(t=>t.status==='entregue');
+  let h='';
+  if(!S.tr.length)h=`<div class="emp">${illo('task')}Nenhum trabalho.</div>`;
+  else{
+    if(act.length)h+='<div class="st"><i class="ti ti-progress"></i> Em aberto</div>'+act.map(tCard).join('');
+    if(done.length)h+='<div class="st" style="color:var(--text-muted)"><i class="ti ti-circle-check" style="color:var(--text-muted)"></i> Entregues</div>'+done.map(tCard).join('');
+  }
+  el.innerHTML=h;
+}
+function tCard(t){
+  const days=du(t.prazo);
+  const opts=['nao_iniciado','em_andamento','revisao','entregue'].map(s=>`<option value="${s}" ${t.status===s?'selected':''}>${TR_LBL[s]}</option>`).join('');
+  const stIc={nao_iniciado:'ti-circle',em_andamento:'ti-progress',revisao:'ti-eye',entregue:'ti-circle-check'}[t.status]||'ti-circle';
+  const stClr={nao_iniciado:'var(--text-muted)',em_andamento:'var(--text-accent)',revisao:'var(--text-warning)',entregue:'var(--text-success)'}[t.status];
+  const stBg={nao_iniciado:'var(--surface-3)',em_andamento:'var(--bg-accent)',revisao:'var(--bg-warning)',entregue:'var(--bg-success)'}[t.status];
+  const discOpts='<option value="">— —</option>'+[6,7,8,9,10].flatMap(et=>ETAPAS[et].map(d=>`<option value="${d.nome}" ${t.disc===d.nome?'selected':''}>${d.abrev}</option>`)).join('');
+  return`<div class="card" id="trc-${t.id}"><div class="cr" id="trv-${t.id}">
+    <div style="display:flex;align-items:center;gap:10px;flex:1">
+      <span style="width:28px;height:28px;border-radius:8px;background:${stBg};color:${stClr};display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ${stIc}" style="font-size:14px"></i></span>
+      <div>
+        <div style="font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px">${t.disc?`<span class="dd" style="background:${dcol(t.disc)}"></span>`:``}${t.titulo}</div>
+        <div style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap">${t.disc||'sem disciplina'}${t.prazo?' · '+fd(t.prazo):''}${t.disc&&profByDisc(t.disc)?`<span style="display:flex;align-items:center;gap:3px;color:var(--fill-accent)"><i class="ti ti-user" style="font-size:10px"></i> ${profByDisc(t.disc)}</span>`:``}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      ${t.prazo&&t.status!=='entregue'?utag(days):''}
+      <select class="ssel" onchange="setTrSt(${t.id},this.value)">${opts}</select>
+      ${t.link?`<a href="${t.link}" target="_blank" class="lo"><i class="ti ti-external-link"></i> OneDrive</a>`:''}
+      <button class="btn btn-sm" onclick="toggleEdit('tr',${t.id})" title="Editar"><i class="ti ti-pencil"></i></button>
+      <button class="btn btn-d" onclick="delTrab(${t.id})"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>
+  <div id="tre-${t.id}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end">
+      <div class="fg" style="flex:2;min-width:140px"><label>Título</label><input id="tr-t-${t.id}" value="${t.titulo.replace(/"/g,'&quot;')}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+      <div class="fg"><label>Disciplina</label><select id="tr-d-${t.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${discOpts}</select></div>
+      <div class="fg"><label>Prazo</label><input type="date" id="tr-pr-${t.id}" value="${t.prazo||''}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)"></div>
+      <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="tr-lk-${t.id}" value="${(t.link||'').replace(/"/g,'&quot;')}" placeholder="https://1drv.ms/..." style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+      <button class="btn btn-ac" onclick="saveTrab(${t.id})" style="display:flex;align-items:center;gap:4px;align-self:flex-end"><i class="ti ti-check"></i> Salvar</button>
+      <button class="btn" onclick="toggleEdit('tr',${t.id})" style="align-self:flex-end">Cancelar</button>
+    </div>
+  </div>
+  </div>`;
+}
+function saveTrab(id){
+  const t=S.tr.find(x=>x.id===id);if(!t)return;
+  t.titulo=document.getElementById(`tr-t-${id}`).value.trim()||t.titulo;
+  t.disc=document.getElementById(`tr-d-${id}`).value;
+  t.prazo=document.getElementById(`tr-pr-${id}`).value;
+  t.link=document.getElementById(`tr-lk-${id}`).value.trim();
+  saveAll();renderTr();renderOV();
+}
+
+function renderIcProjeto(){
+  const el=document.getElementById('ic-proj-view');const fel=document.getElementById('ic-proj-form');if(!el||!fel)return;
+  if(!S.icProjeto){
+    el.innerHTML=`<div class="emp" style="padding:0.5rem">Nenhum projeto cadastrado. <button class="btn btn-ac btn-sm" onclick="showIcForm()" style="margin-left:8px">Cadastrar projeto</button></div>`;
+    fel.style.display='none';return;
+  }
+  const p=S.icProjeto;
+  const dias=du(p.fim);
+  el.innerHTML=`
+    <div class="cr">
+      <div style="flex:1">
+        <div style="font-weight:500;font-size:15px">${p.titulo}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:3px">
+          <span class="tag t-p">${p.tipo}</span> 
+          ${p.orientador?' · Orientador: '+p.orientador:''} 
+          ${p.inicio?' · Início: '+fd(p.inicio):''} 
+          ${p.fim?' · Fim: '+fd(p.fim):''}
+          ${p.fim?' '+utag(dias):''}
+        </div>
+        ${p.desc?`<div style="font-size:13px;color:var(--text-secondary);margin-top:6px">${p.desc}</div>`:''}
+      </div>
+      <div style="display:flex;gap:6px">
+        ${p.link?`<a href="${p.link}" target="_blank" class="lo"><i class="ti ti-external-link"></i> OneDrive IC</a>`:''}
+        <button class="btn btn-sm" onclick="showIcForm()">Editar</button>
+      </div>
+    </div>`;
+  fel.style.display='none';
+}
+function showIcForm(){
+  const p=S.icProjeto||{};
+  document.getElementById('ic-pt').value=p.titulo||'';
+  document.getElementById('ic-po').value=p.orientador||'';
+  document.getElementById('ic-ptp').value=p.tipo||'PIBIC';
+  document.getElementById('ic-pi').value=p.inicio||'';
+  document.getElementById('ic-pf').value=p.fim||'';
+  document.getElementById('ic-pd').value=p.desc||'';
+  document.getElementById('ic-plk').value=p.link||'';
+  document.getElementById('ic-proj-view').innerHTML='';
+  document.getElementById('ic-proj-form').style.display='block';
+}
+function cancelIcForm(){renderIcProjeto();}
+function saveIcProjeto(){
+  S.icProjeto={titulo:document.getElementById('ic-pt').value.trim(),orientador:document.getElementById('ic-po').value.trim(),tipo:document.getElementById('ic-ptp').value,inicio:document.getElementById('ic-pi').value,fim:document.getElementById('ic-pf').value,desc:document.getElementById('ic-pd').value.trim(),link:document.getElementById('ic-plk').value.trim()};
+  saveAll();renderIcProjeto();
+}
+function addIcFase(){
+  const t=document.getElementById('ic-ft').value.trim(),tp=document.getElementById('ic-ftp').value,dt=document.getElementById('ic-fdt').value,lk=document.getElementById('ic-flk').value.trim();
+  if(!t)return;
+  S.icFases.push({id:Date.now(),titulo:t,tipo:tp,data:dt,link:lk,done:false});
+  document.getElementById('ic-ft').value='';document.getElementById('ic-fdt').value='';document.getElementById('ic-flk').value='';
+  saveAll();renderIcFases();
+}
+function togIcFase(id){const f=S.icFases.find(x=>x.id===id);if(f)f.done=!f.done;saveAll();renderIcFases();}
+function delIcFase(id){S.icFases=S.icFases.filter(x=>x.id!==id);saveAll();renderIcFases();}
+function renderIcFases(){
+  const el=document.getElementById('lista-ic-fases');if(!el)return;
+  const pend=S.icFases.filter(f=>!f.done),done=S.icFases.filter(f=>f.done);
+  let h='';
+  if(!S.icFases.length)h='<div class="emp">Nenhuma fase/entrega cadastrada.</div>';
+  else{
+    if(pend.length)h+=pend.map(icFaseCard).join('');
+    if(done.length)h+='<div class="st" style="color:var(--text-muted);margin-top:0.5rem"><i class="ti ti-circle-check" style="color:var(--text-muted)"></i> Concluídas</div>'+done.map(icFaseCard).join('');
+  }
+  el.innerHTML=h;
+}
+function icFaseCard(f){
+  const days=du(f.data);
+  const tipoOpts=Object.entries(IC_FASE_LBL).map(([k,v])=>`<option value="${k}" ${f.tipo===k?'selected':''}>${v}</option>`).join('');
+  return`<div class="card" id="ifc-${f.id}"><div class="cr" id="ifv-${f.id}">
+    <label style="display:flex;align-items:center;gap:8px;flex:1;cursor:pointer">
+      <input type="checkbox" ${f.done?'checked':''} onchange="togIcFase(${f.id})" style="width:14px;height:14px;accent-color:var(--fill-accent);cursor:pointer">
+      <div>
+        <div style="font-size:14px;font-weight:600;${f.done?'text-decoration:line-through;color:var(--text-muted)':''}"> ${f.titulo}</div>
+        <div style="font-size:11px;color:var(--text-muted)"><span class="tag t-p">${IC_FASE_LBL[f.tipo]||f.tipo}</span>${f.data?' · '+fd(f.data):''}</div>
+      </div>
+    </label>
+    <div style="display:flex;align-items:center;gap:6px">
+      ${f.data&&!f.done?utag(days):''}
+      ${f.link?`<a href="${f.link}" target="_blank" class="lo"><i class="ti ti-external-link"></i> OneDrive</a>`:''}
+      <button class="btn btn-sm" onclick="toggleEdit('if',${f.id})" title="Editar"><i class="ti ti-pencil"></i></button>
+      <button class="btn btn-d" onclick="delIcFase(${f.id})"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>
+  <div id="ife-${f.id}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end">
+      <div class="fg" style="flex:2;min-width:140px"><label>Descrição</label><input id="if-t-${f.id}" value="${f.titulo.replace(/"/g,'&quot;')}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+      <div class="fg"><label>Tipo</label><select id="if-tp-${f.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${tipoOpts}</select></div>
+      <div class="fg"><label>Prazo</label><input type="date" id="if-dt-${f.id}" value="${f.data||''}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)"></div>
+      <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="if-lk-${f.id}" value="${(f.link||'').replace(/"/g,'&quot;')}" placeholder="https://1drv.ms/..." style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+      <button class="btn btn-ac" onclick="saveIcFase(${f.id})" style="display:flex;align-items:center;gap:4px;align-self:flex-end"><i class="ti ti-check"></i> Salvar</button>
+      <button class="btn" onclick="toggleEdit('if',${f.id})" style="align-self:flex-end">Cancelar</button>
+    </div>
+  </div>
+  </div>`;
+}
+function saveIcFase(id){
+  const f=S.icFases.find(x=>x.id===id);if(!f)return;
+  f.titulo=document.getElementById(`if-t-${id}`).value.trim()||f.titulo;
+  f.tipo=document.getElementById(`if-tp-${id}`).value;
+  f.data=document.getElementById(`if-dt-${id}`).value;
+  f.link=document.getElementById(`if-lk-${id}`).value.trim();
+  saveAll();renderIcFases();
+}
+function addIcLeit(){
+  const t=document.getElementById('ic-lich-t').value.trim(),s=document.getElementById('ic-lich-s').value,lk=document.getElementById('ic-lich-lk').value.trim();
+  if(!t)return;
+  S.icLeit.push({id:Date.now(),titulo:t,status:s,link:lk});
+  document.getElementById('ic-lich-t').value='';document.getElementById('ic-lich-lk').value='';
+  saveAll();renderIcLeit();
+}
+function setIcLSt(id,v){const l=S.icLeit.find(x=>x.id===id);if(l)l.status=v;saveAll();renderIcLeit();}
+function delIcLeit(id){S.icLeit=S.icLeit.filter(x=>x.id!==id);saveAll();renderIcLeit();}
+function renderIcLeit(){
+  const el=document.getElementById('lista-ic-leit');if(!el)return;
+  if(!S.icLeit.length){el.innerHTML=`<div class="emp">${illo('flask')}Nenhum fichamento/leitura de IC cadastrado.</div>`;return}
+  const stClr={pendente:'var(--text-muted)',lendo:'var(--text-warning)',fichado:'var(--text-success)'};
+  const stBg={pendente:'var(--surface-3)',lendo:'var(--bg-warning)',fichado:'var(--bg-success)'};
+  const stIc={pendente:'ti-circle-dashed',lendo:'ti-book-2',fichado:'ti-circle-check'};
+  const ord=[...S.icLeit].sort((a,b)=>{const order={pendente:0,lendo:1,fichado:2};return order[a.status]-order[b.status];});
+  el.innerHTML=ord.map(l=>{
+    const opts=['pendente','lendo','fichado'].map(s=>`<option value="${s}" ${l.status===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('');
+    return`<div class="card" id="ilc-${l.id}">
+      <div class="cr" id="ilv-${l.id}">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <span style="width:28px;height:28px;border-radius:8px;background:${stBg[l.status]};color:${stClr[l.status]};display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ${stIc[l.status]}" style="font-size:14px"></i></span>
+          <div>
+            <div style="font-weight:600;font-size:13px">${l.titulo}</div>
+            ${l.link?`<a href="${l.link}" target="_blank" class="lo" style="font-size:11px"><i class="ti ti-external-link"></i> OneDrive</a>`:''}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <select class="ssel" onchange="setIcLSt(${l.id},this.value)">${opts}</select>
+          <button class="btn btn-sm" onclick="toggleEdit('il',${l.id})" title="Editar"><i class="ti ti-pencil"></i></button>
+          <button class="btn btn-d" onclick="delIcLeit(${l.id})"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>
+      <div id="ile-${l.id}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end">
+          <div class="fg" style="flex:2;min-width:160px"><label>Obra / texto</label><input id="il-t-${l.id}" value="${l.titulo.replace(/"/g,'&quot;')}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+          <div class="fg"><label>Status</label><select id="il-s-${l.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${opts}</select></div>
+          <div class="fg" style="flex:1.5"><label>Link OneDrive</label><input id="il-lk-${l.id}" value="${(l.link||'').replace(/"/g,'&quot;')}" placeholder="https://1drv.ms/..." style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+          <button class="btn btn-ac" onclick="saveIcLeit(${l.id})" style="display:flex;align-items:center;gap:4px;align-self:flex-end"><i class="ti ti-check"></i> Salvar</button>
+          <button class="btn" onclick="toggleEdit('il',${l.id})" style="align-self:flex-end">Cancelar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function saveIcLeit(id){
+  const l=S.icLeit.find(x=>x.id===id);if(!l)return;
+  l.titulo=document.getElementById(`il-t-${id}`).value.trim()||l.titulo;
+  l.status=document.getElementById(`il-s-${id}`).value;
+  l.link=document.getElementById(`il-lk-${id}`).value.trim();
+  saveAll();renderIcLeit();
+}
+
+let matOpen=false;
+function toggleMatForm(){matOpen=!matOpen;document.getElementById('form-mat').style.display=matOpen?'block':'none';}
+function addMat(){
+  const d=document.getElementById('mat-d').value,tp=document.getElementById('mat-tp').value,lk=document.getElementById('mat-lk').value.trim(),desc=document.getElementById('mat-desc').value.trim();
+  if(!d||!lk)return;
+  S.mat.push({id:Date.now(),disc:d,tipo:tp,link:lk,desc});
+  document.getElementById('mat-lk').value='';document.getElementById('mat-desc').value='';
+  matOpen=false;document.getElementById('form-mat').style.display='none';
+  saveAll();renderMat();
+}
+function delMat(id){S.mat=S.mat.filter(x=>x.id!==id);saveAll();renderMat();}
+function renderMat(){
+  const el=document.getElementById('lista-mat');if(!el)return;
+  const sel=document.getElementById('sem-mat-sel');if(sel)sel.innerHTML=semSel('semMat',S.semMat);
+  const dns=etapaDiscs(S.semMat).map(d=>d.nome);
+  const mats=S.mat.filter(m=>dns.includes(m.disc));
+  if(!mats.length){el.innerHTML=`<div class="emp">${illo('folder')}Nenhum material para esta etapa.</div>`;return}
+  const bd={};mats.forEach(m=>{if(!bd[m.disc])bd[m.disc]=[];bd[m.disc].push(m);});
+  el.innerHTML=Object.entries(bd).map(([disc,ms])=>`
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px">
+        <span class="dd" style="background:${dcol(disc)}"></span>
+        <span style="font-weight:600;font-size:14px">${disc}</span>
+      </div>
+      ${ms.map(m=>{
+        const matTipoOpts=Object.entries(MAT_LBL).map(([k,v])=>`<option value="${k}" ${m.tipo===k?'selected':''}>${v}</option>`).join('');
+        const discOpts='<option value="">— —</option>'+[6,7,8,9,10].flatMap(et=>ETAPAS[et].map(d=>`<option value="${d.nome}" ${m.disc===d.nome?'selected':''}>${d.abrev}</option>`)).join('');
+        return`<div id="mtc-${m.id}" style="border-top:1px solid var(--border)">
+          <div id="mtv-${m.id}" style="display:flex;align-items:center;justify-content:space-between;padding:7px 0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:24px;height:24px;border-radius:6px;background:var(--bg-accent);color:var(--text-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-${m.tipo==='gravacao'?'video':m.tipo==='apostila'?'notebook':m.tipo==='slides'?'presentation':m.tipo==='provas'?'file-check':'file'}" style="font-size:12px"></i></span>
+              <div>
+                <span style="font-size:12px;font-weight:600">${MAT_LBL[m.tipo]||m.tipo}</span>
+                ${m.desc?`<span style="font-size:11px;color:var(--text-muted)"> — ${m.desc}</span>`:''}
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <a href="${m.link}" target="_blank" class="lo"><i class="ti ti-external-link"></i> OneDrive</a>
+              <button class="btn btn-sm" onclick="toggleEdit('mt',${m.id})" title="Editar"><i class="ti ti-pencil"></i></button>
+              <button class="btn btn-d" onclick="delMat(${m.id})"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+          <div id="mte-${m.id}" style="display:none;padding:10px 0 8px">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end">
+              <div class="fg"><label>Disciplina</label><select id="mt-d-${m.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${discOpts}</select></div>
+              <div class="fg"><label>Tipo</label><select id="mt-tp-${m.id}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary)">${matTipoOpts}</select></div>
+              <div class="fg" style="flex:2"><label>Link OneDrive</label><input id="mt-lk-${m.id}" value="${(m.link||'').replace(/"/g,'&quot;')}" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+              <div class="fg"><label>Descrição</label><input id="mt-dc-${m.id}" value="${(m.desc||'').replace(/"/g,'&quot;')}" placeholder="Ex: Slides semanas 3-6" style="font-size:13px;padding:5px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text-primary);width:100%"></div>
+              <button class="btn btn-ac" onclick="saveMat(${m.id})" style="display:flex;align-items:center;gap:4px;align-self:flex-end"><i class="ti ti-check"></i> Salvar</button>
+              <button class="btn" onclick="toggleEdit('mt',${m.id})" style="align-self:flex-end">Cancelar</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+}
+function saveMat(id){
+  const m=S.mat.find(x=>x.id===id);if(!m)return;
+  m.disc=document.getElementById(`mt-d-${id}`).value||m.disc;
+  m.tipo=document.getElementById(`mt-tp-${id}`).value;
+  m.link=document.getElementById(`mt-lk-${id}`).value.trim();
+  m.desc=document.getElementById(`mt-dc-${id}`).value.trim();
+  saveAll();renderMat();
+}
+
+function renderDisc(){
+  const el=document.getElementById('lista-disc');if(!el)return;
+  const sel=document.getElementById('sem-disc-sel');if(sel)sel.innerHTML=semSel('semDisc',S.semDisc);
+  const ds=etapaDiscs(S.semDisc);
+  if(!ds.length){el.innerHTML='<div class="emp">Nenhuma disciplina.</div>';return}
+  el.innerHTML=ds.map((d,i)=>{
+    const st=apSt(d.cod),meta=S.disc_meta[d.cod]||{};
+    const leit=S.le.filter(l=>l.disc===d.nome&&!l.done).length;
+    const trab=S.tr.filter(t=>t.disc===d.nome&&t.status!=='entregue').length;
+    const mat=S.mat.filter(m=>m.disc===d.nome).length;
+    const ev=S.ev.filter(e=>e.disc===d.nome&&du(e.data)>=0).length;
+    return`<div class="card" style="border-left:3px solid ${COLORS[i%COLORS.length]}">
+      <div class="cr">
+        <div style="display:flex;gap:10px;flex:1">
+          <span style="width:32px;height:32px;border-radius:9px;background:${COLORS[i%COLORS.length]}22;color:${COLORS[i%COLORS.length]};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-serif);font-weight:700;font-size:14px">${d.abrev.charAt(0)}</span>
+          <div style="flex:1">
+          <div style="font-weight:600;font-size:14px">${d.nome}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:1px">${d.cod}</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:5px">
+            <span style="font-size:11px;color:var(--text-secondary)"><i class="ti ti-calendar"></i> ${ev} ev.</span>
+            <span style="font-size:11px;color:var(--text-secondary)"><i class="ti ti-book"></i> ${leit} leit.</span>
+            <span style="font-size:11px;color:var(--text-secondary)"><i class="ti ti-clipboard-list"></i> ${trab} trab.</span>
+            <span style="font-size:11px;color:var(--text-secondary)"><i class="ti ti-folder"></i> ${mat} mat.</span>
+            ${meta.nota?`<span style="font-size:11px;color:var(--text-secondary)">Nota: <strong>${meta.nota}</strong></span>`:''}
+            ${meta.faltas?`<span style="font-size:11px;color:${parseInt(meta.faltas)>6?'var(--text-danger)':'var(--text-secondary)'}">Faltas: ${meta.faltas}</span>`:''}
+            ${meta.prof?`<span style="font-size:11px;color:var(--text-secondary);display:flex;align-items:center;gap:3px"><i class="ti ti-user" style="color:var(--fill-accent)"></i> ${meta.prof}</span>`:''}
+          </div>
+          </div>
+        </div>
+        ${apPill(st)}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderOV(){
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const em7=new Date(hoje);em7.setDate(em7.getDate()+7);
+  const urg=S.ev.filter(e=>{const d=new Date(e.data+'T00:00:00');return d>=hoje&&d<=em7;});
+  const apPend=etapaDiscs(S.semAtivo).filter(d=>['nao_iniciada','fazendo'].includes(apSt(d.cod))).length;
+  document.getElementById('m1').textContent=urg.length;
+  document.getElementById('m2').textContent=apPend;
+  document.getElementById('m3').textContent=S.le.filter(l=>!l.done).length;
+  document.getElementById('m4').textContent=S.tr.filter(t=>t.status!=='entregue').length;
+  document.getElementById('nb-ag').textContent=urg.length;
+  document.getElementById('nb-ap').textContent=apPend;
+  document.getElementById('nb-le').textContent=S.le.filter(l=>!l.done).length;
+  document.getElementById('nb-tr').textContent=S.tr.filter(t=>t.status!=='entregue').length;
+  const alerts=document.getElementById('alerts-area');
+  alerts.innerHTML=S.ev.filter(e=>du(e.data)>=0&&du(e.data)<=3).map(e=>`
+    <div class="ab"><i class="ti ti-alert-triangle" style="color:var(--text-danger);font-size:17px;flex-shrink:0"></i>
+      <div><div class="at">${e.titulo}</div><div class="as">${EV_LBL[e.tipo]||e.tipo}${e.disc?' · '+e.disc:''} · ${fd(e.data)}</div></div>
+    </div>`).join('');
+  const prox=document.getElementById('ov-prox');
+  const sorted=[...S.ev].filter(e=>du(e.data)>=0).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,6);
+  if(!sorted.length)prox.innerHTML='<div class="emp">Nenhum evento futuro. Cadastre na aba Agenda.</div>';
+  else prox.innerHTML=sorted.map(e=>{
+    const days=du(e.data);
+    const isAp=e.tipo.startsWith('apostila'),isRev=e.tipo==='revisao',isIC=e.tipo==='ic_prazo';
+    const bl=isAp?'var(--border-warning)':isRev?'var(--border-accent)':isIC?'var(--border-pro)':'var(--border)';
+    return`<div class="cr" style="padding:6px 0;border-bottom:0.5px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:3px;height:32px;border-radius:2px;background:${bl};flex-shrink:0"></div>
+        ${e.disc?`<span class="dd" style="background:${dcol(e.disc)}"></span>`:''}
+        <div>
+          <div style="font-size:13px;font-weight:500">${e.titulo}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${EV_LBL[e.tipo]||e.tipo}${e.disc?' · '+e.disc:''}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:var(--text-muted)">${fd(e.data)}</span>${utag(days)}</div>
+    </div>`;
+  }).join('');
+  const ovAp=document.getElementById('ov-ap');
+  const ds=etapaDiscs(S.semAtivo);
+  const total=ds.length,prontas=ds.filter(d=>['pronta','revisada'].includes(apSt(d.cod))).length;
+  const pct=total?Math.round(prontas/total*100):0;
+  ovAp.innerHTML=`<div class="card">
+    <div class="cr" style="margin-bottom:6px">
+      <span style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px"><i class="ti ti-stamp" style="color:var(--fill-accent);font-size:16px"></i> ${prontas} de ${total} apostilas prontas — Etapa ${S.semAtivo}</span>
+      <span style="font-size:15px;font-weight:700;color:var(--fill-accent);font-family:var(--font-serif)">${pct}%</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:var(--fill-accent)"></div></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">
+      ${ds.map(d=>`<span style="font-size:10px;padding:2px 6px;border-radius:3px;font-weight:500;background:${['pronta','revisada'].includes(apSt(d.cod))?'var(--bg-success)':apSt(d.cod)==='fazendo'?'var(--bg-warning)':'var(--surface-1)'};color:${['pronta','revisada'].includes(apSt(d.cod))?'var(--text-success)':apSt(d.cod)==='fazendo'?'var(--text-warning)':'var(--text-muted)'}">${d.abrev}</span>`).join('')}
+    </div>
+  </div>`;
+  const ovC=document.getElementById('ov-curso');
+  const etapasTotal=[6,7,8,9,10].map(e=>{
+    const tds=etapaDiscs(e);const pr=tds.filter(d=>['pronta','revisada'].includes(apSt(d.cod))).length;
+    const p=tds.length?Math.round(pr/tds.length*100):0;
+    return{e,tds:tds.length,pr,p};
+  });
+  ovC.innerHTML=`<div class="card">`+etapasTotal.map(({e,tds,pr,p})=>`
+    <div style="margin-bottom:10px">
+      <div class="cr" style="margin-bottom:3px">
+        <span style="font-size:12px;font-weight:500">Etapa ${e} <span style="font-weight:400;color:var(--text-muted)">(${tds} disciplinas)</span></span>
+        <span style="font-size:12px;color:var(--text-secondary)">${pr}/${tds} apostilas — ${p}%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${p}%;background:${e===S.semAtivo?'var(--fill-accent)':'var(--fill-success)'}"></div></div>
+    </div>`).join('')+'</div>';
+  const cfgSem=document.getElementById('cfg-sem');if(cfgSem)cfgSem.value=S.semAtivo;
+}
+
+function renderAll(){
+  fillSels();fillNtSel();fillImpSel();renderOV();renderEv();renderAp();renderLe();renderTr();renderMat();renderDisc();renderIcProjeto();renderIcFases();renderIcLeit();renderNotas();
+}
+
+// ── NOTAS & SIMULADOR ──────────────────────────────────────────────
+function fillNtSel(){
+  const s=document.getElementById('nt-disc');if(!s)return;
+  const cur=s.value;s.innerHTML='<option value="">— selecione —</option>';
+  [6,7,8,9,10].forEach(e=>{
+    const og=document.createElement('optgroup');og.label=`Etapa ${e}`;
+    ETAPAS[e].forEach(d=>{const op=document.createElement('option');op.value=d.cod;op.textContent=d.abrev+' — '+d.nome.substring(0,38);og.appendChild(op)});
+    s.appendChild(og);
+  });
+  s.value=cur;
+}
+
+function addAvaliacao(){
+  const disc=document.getElementById('nt-disc').value;
+  const nome=document.getElementById('nt-nome').value.trim();
+  const unid=document.getElementById('nt-unid').value;
+  const peso=parseFloat(document.getElementById('nt-peso').value);
+  const notaRaw=document.getElementById('nt-nota').value.trim();
+  const nota=notaRaw!==''?parseFloat(notaRaw):null;
+  if(!disc||!nome||!peso)return;
+  if(!S.notas)S.notas={};
+  if(!S.notas[disc])S.notas[disc]=[];
+  S.notas[disc].push({id:Date.now(),nome,unid,peso,nota});
+  document.getElementById('nt-nome').value='';
+  document.getElementById('nt-peso').value='';
+  document.getElementById('nt-nota').value='';
+  saveAll();renderNotas();
+}
+
+function delAvaliacao(disc,id){
+  if(!S.notas||!S.notas[disc])return;
+  S.notas[disc]=S.notas[disc].filter(a=>a.id!==id);
+  saveAll();renderNotas();
+}
+
+function updateNota(disc,id,val){
+  if(!S.notas||!S.notas[disc])return;
+  const a=S.notas[disc].find(x=>x.id===id);
+  if(a)a.nota=val!==''?parseFloat(val):null;
+  saveAll();renderNotas();
+}
+
+function calcUnidade(avals,unid,simVals){
+  const items=avals.filter(a=>a.unid===unid);
+  if(!items.length)return{media:null,totalPeso:0,pendentes:0,completas:0};
+  let soma=0,pesoTotal=0,pendentes=0,completas=0;
+  items.forEach(a=>{
+    const nota=simVals&&simVals[a.id]!==undefined?simVals[a.id]:a.nota;
+    pesoTotal+=a.peso;
+    if(nota!==null&&nota!==undefined&&!isNaN(nota)){soma+=nota*a.peso;completas++;}
+    else pendentes++;
+  });
+  const media=pesoTotal>0?soma/pesoTotal:null;
+  return{media,totalPeso:pesoTotal,pendentes,completas};
+}
+
+function calcMediaFinal(n1,n2){
+  if(n1===null&&n2===null)return null;
+  if(n1===null)return n2;
+  if(n2===null)return n1;
+  return(n1+n2)/2;
+}
+
+function notaParaPassar(notaAtual,pesoAtual,pesoTotal,metaUnidade){
+  // notaAtual = soma ponderada já obtida; precisa de metaUnidade*pesoTotal no total
+  // falta = (metaUnidade*pesoTotal - notaAtual) / pesoFaltante
+  const needed=metaUnidade*pesoTotal-notaAtual;
+  const pesoFaltante=pesoTotal-pesoAtual;
+  if(pesoFaltante<=0)return null;
+  return needed/pesoFaltante;
+}
+
+function renderNotas(){
+  fillNtSel();
+  const el=document.getElementById('notas-painel');if(!el)return;
+  const discSel=document.getElementById('nt-disc')?.value||'';
+  if(!S.notas||!Object.keys(S.notas).length){
+    el.innerHTML=`<div class="emp">${illo('task')}Nenhuma avaliação cadastrada. Selecione uma disciplina e adicione as avaliações acima.</div>`;return;
+  }
+
+  // Mostra só a disciplina selecionada, ou todas se nenhuma selecionada
+  const discsToShow=discSel?[discSel]:Object.keys(S.notas);
+
+  el.innerHTML=discsToShow.map(cod=>{
+    const avals=S.notas[cod]||[];
+    if(!avals.length)return'';
+    const discObj=allDiscs().find(d=>d.cod===cod);
+    const discNome=discObj?discObj.nome:'Disciplina';
+    const discColor=discObj?COLORS[allDiscs().findIndex(d=>d.cod===cod)%COLORS.length]:'#888';
+
+    // Calcular com notas reais
+    const r1=calcUnidade(avals,'N1');
+    const r2=calcUnidade(avals,'N2');
+    const mf=calcMediaFinal(r1.media,r2.media);
+
+    // Calcular quanto falta para passar em cada unidade (meta = 6, mas final=6 → cada unidade pode variar)
+    // Simplificação: cada N precisa contribuir para média final ≥ 6
+    // Se uma N já está definida, calcula o mínimo na outra. Mas mostramos por N individualmente também.
+    function unidadeHTML(unid,res,label){
+      const items=avals.filter(a=>a.unid===unid);
+      if(!items.length)return`<div style="padding:12px 14px;border-right:1px solid var(--border)"><div style="font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:flex;align-items:center;gap:6px"><i class="ti ti-circle-dashed" style="color:var(--fill-accent)"></i>${label}</div><div class="emp" style="padding:0.6rem;font-size:11px">Sem avaliações</div></div>`;
+      
+      // soma ponderada das notas reais já lançadas
+      let somaReal=0,pesoReal=0;
+      items.forEach(a=>{if(a.nota!==null&&a.nota!==undefined&&!isNaN(a.nota)){somaReal+=a.nota*a.peso;pesoReal+=a.peso;}});
+      const pesoTotal=items.reduce((s,a)=>s+a.peso,0);
+      const pesoFaltante=pesoTotal-pesoReal;
+      // Para atingir 6 nessa unidade: precisa de 6*pesoTotal ponderado; já tem somaReal
+      const minFaltante=pesoFaltante>0?((6*pesoTotal-somaReal)/pesoFaltante):null;
+
+      const statusClr=res.media===null?'var(--text-muted)':res.media>=6?'var(--text-success)':'var(--text-danger)';
+      const statusBg=res.media===null?'var(--surface-3)':res.media>=6?'var(--bg-success)':'var(--bg-danger)';
+
+      return`<div style="padding:12px 14px;border-right:1px solid var(--border)">
+        <div style="font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+          <span style="display:flex;align-items:center;gap:6px"><i class="ti ti-file-description" style="color:var(--fill-accent)"></i>${label}</span>
+          <span style="font-size:14px;font-family:var(--font-serif);font-weight:700;color:${statusClr}">${res.media!==null?res.media.toFixed(2):'—'}</span>
+        </div>
+        <div style="height:4px;background:var(--surface-3);border-radius:2px;margin-bottom:10px;overflow:hidden">
+          <div style="height:100%;width:${res.media!==null?Math.min(res.media/10*100,100):0}%;background:${statusClr};border-radius:2px;transition:width .4s"></div>
+        </div>
+        ${items.map(a=>`
+          <div style="display:grid;grid-template-columns:1fr 48px 52px 24px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--border)">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--text-primary)">${a.nome}</div>
+              <div style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">peso ${a.peso}%</div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted);text-align:center;font-family:var(--font-mono)">${((a.peso/pesoTotal)*100).toFixed(0)}%</div>
+            <input type="number" min="0" max="10" step="0.1" placeholder="—"
+              value="${a.nota!==null&&a.nota!==undefined?a.nota:''}"
+              class="nota-input${a.nota===null||a.nota===undefined?' simulando':''}"
+              onchange="updateNota('${cod}',${a.id},this.value)"
+              title="${a.nota===null||a.nota===undefined?'Campo vazio = modo simulação':'Nota lançada'}">
+            <button class="btn btn-d" onclick="delAvaliacao('${cod}',${a.id})" style="padding:2px 6px"><i class="ti ti-x"></i></button>
+          </div>`).join('')}
+        ${res.pendentes>0&&minFaltante!==null?`
+          <div style="margin-top:8px;padding:7px 10px;background:${minFaltante>10?'var(--bg-danger)':minFaltante<=0?'var(--bg-success)':'var(--bg-accent)'};border-radius:6px;font-size:11px;font-weight:600;color:${minFaltante>10?'var(--text-danger)':minFaltante<=0?'var(--text-success)':'var(--fill-accent)'};display:flex;align-items:center;gap:6px">
+            <i class="ti ti-${minFaltante>10?'alert-circle':minFaltante<=0?'circle-check':'calculator'}"></i>
+            ${minFaltante>10?'Impossível atingir 6 nesta unidade':minFaltante<=0?'Já garantiu a nota 6 aqui!':
+              `Precisa de <strong style="font-size:13px;margin:0 3px">${minFaltante.toFixed(2)}</strong> nas ${res.pendentes} avaliação(ões) restante(s) para atingir 6`}
+          </div>`:res.pendentes===0&&res.media!==null?`
+          <div style="margin-top:8px;padding:7px 10px;background:${res.media>=6?'var(--bg-success)':'var(--bg-danger)'};border-radius:6px;font-size:11px;font-weight:600;color:${res.media>=6?'var(--text-success)':'var(--text-danger)'};display:flex;align-items:center;gap:6px">
+            <i class="ti ti-${res.media>=6?'circle-check':'x'}"></i>
+            ${res.media>=6?`${label} concluída com ${res.media.toFixed(2)} ✓`:`${label} abaixo da média (${res.media.toFixed(2)})`}
+          </div>`:''}
+      </div>`;
+    }
+
+    // Calcular o mínimo na N2 dado N1 real, e vice-versa, para média final ≥ 6
+    function dica_final(r1,r2){
+      if(r1.media!==null&&r2.media!==null){
+        const mf=(r1.media+r2.media)/2;
+        return mf>=6
+          ?`<i class="ti ti-trophy" style="color:var(--text-success)"></i> Média final aprovada: <strong>${mf.toFixed(2)}</strong>`
+          :`<i class="ti ti-alert-circle"></i> Média final: <strong>${mf.toFixed(2)}</strong> — abaixo de 6`;
+      }
+      if(r1.media!==null&&r2.media===null){
+        const minN2=12-r1.media;
+        return minN2>10
+          ?`<i class="ti ti-alert-circle"></i> N1=${r1.media.toFixed(2)} — mesmo tirando 10 na N2 não atinge 6`
+          :minN2<=0?`<i class="ti ti-trophy"></i> N1=${r1.media.toFixed(2)} — qualquer nota na N2 garante aprovação`
+          :`<i class="ti ti-calculator"></i> N1=${r1.media.toFixed(2)} — precisa de <strong>${minN2.toFixed(2)}</strong> na N2 para média 6`;
+      }
+      if(r1.media===null&&r2.media!==null){
+        const minN1=12-r2.media;
+        return minN1>10
+          ?`<i class="ti ti-alert-circle"></i> N2=${r2.media.toFixed(2)} — mesmo tirando 10 na N1 não atinge 6`
+          :minN1<=0?`<i class="ti ti-trophy"></i> N2=${r2.media.toFixed(2)} — qualquer nota na N1 garante aprovação`
+          :`<i class="ti ti-calculator"></i> N2=${r2.media.toFixed(2)} — precisa de <strong>${minN1.toFixed(2)}</strong> na N1 para média 6`;
+      }
+      return`<i class="ti ti-info-circle"></i> Lance as notas para ver a projeção`;
+    }
+
+    const mfNum=mf!==null?mf:null;
+    const mfClr=mfNum===null?'var(--text-muted)':mfNum>=6?'var(--text-success)':'var(--text-danger)';
+
+    return`<div class="nota-disc-card">
+      <div class="nota-disc-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:700;font-size:14px;color:${discColor};background:${discColor}22;flex-shrink:0">${(discObj?.abrev||'?').charAt(0)}</span>
+          <div>
+            <div style="font-weight:700;font-size:14px">${discNome}</div>
+            <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">${avals.length} avaliação(ões) · ${avals.filter(a=>a.nota===null||a.nota===undefined).length} pendente(s)</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="text-align:right">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em">Média final</div>
+            <div style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:${mfClr};line-height:1">${mfNum!==null?mfNum.toFixed(2):'—'}</div>
+          </div>
+          <span style="width:40px;height:40px;border-radius:10px;background:${mfNum===null?'var(--surface-3)':mfNum>=6?'var(--bg-success)':'var(--bg-danger)'};display:flex;align-items:center;justify-content:center">
+            <i class="ti ti-${mfNum===null?'calculator':mfNum>=6?'circle-check':'alert-circle'}" style="font-size:20px;color:${mfClr}"></i>
+          </span>
+        </div>
+      </div>
+      <div class="nota-disc-body">
+        ${unidadeHTML('N1',r1,'N1 — Primeira unidade')}
+        ${unidadeHTML('N2',r2,'N2 — Segunda unidade')}
+      </div>
+      <div style="padding:10px 14px;background:var(--surface-3);border-top:1px solid var(--border);font-size:12px;font-weight:600;color:${mfNum!==null&&mfNum>=6?'var(--text-success)':mfNum!==null?'var(--text-danger)':'var(--fill-accent)'};display:flex;align-items:center;gap:7px">
+        ${dica_final(r1,r2)}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveNtDisc(){if(!S.notas)S.notas={};sv('notas',S.notas);}
+
+// Sobrescrever saveAll para incluir notas
+function saveAll(){
+  sv('ev',S.ev);sv('le',S.le);sv('tr',S.tr);sv('mat',S.mat);
+  sv('ap',S.ap);sv('dm',S.disc_meta);sv('sa',S.semAtivo);
+  sv('icp',S.icProjeto);sv('icf',S.icFases);sv('icl',S.icLeit);
+  sv('notas',S.notas||{});
+}
+
+// ── FIM NOTAS ──────────────────────────────────────────────────────
+
+// ── IMPORTAR PLANO IA ──────────────────────────────────────────────
+let impFile=null;
+let impExtracted=null;
+let impDiscCod='';
+
+function fillImpSel(){
+  const s=document.getElementById('imp-disc');if(!s)return;
+  const cur=s.value;s.innerHTML='<option value="">— selecione a disciplina —</option>';
+  [6,7,8,9,10].forEach(e=>{
+    const og=document.createElement('optgroup');og.label=`Etapa ${e}`;
+    ETAPAS[e].forEach(d=>{const op=document.createElement('option');op.value=d.cod;op.textContent=d.abrev+' — '+d.nome.substring(0,40);og.appendChild(op)});
+    s.appendChild(og);
+  });
+  s.value=cur;
+}
+
+function handleFileSelect(ev){
+  const file=ev.target.files[0];
+  if(file)setImpFile(file);
+}
+function handleDrop(ev){
+  ev.preventDefault();
+  document.getElementById('imp-dropzone').style.borderColor='';
+  const file=ev.dataTransfer.files[0];
+  if(file&&file.type==='application/pdf')setImpFile(file);
+}
+function setImpFile(file){
+  impFile=file;
+  document.getElementById('imp-file-info').style.display='block';
+  document.getElementById('imp-file-name').textContent=file.name;
+  document.getElementById('imp-file-size').textContent=(file.size/1024).toFixed(1)+' KB';
+  const disc=document.getElementById('imp-disc').value;
+  const btn=document.getElementById('imp-btn-analisar');
+  btn.style.display=disc?'flex':'none';
+}
+function clearFile(){
+  impFile=null;
+  document.getElementById('imp-file').value='';
+  document.getElementById('imp-file-info').style.display='none';
+  document.getElementById('imp-btn-analisar').style.display='none';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const discSel=document.getElementById('imp-disc');
+  if(discSel)discSel.addEventListener('change',()=>{
+    if(impFile)document.getElementById('imp-btn-analisar').style.display='flex';
+  });
+});
+
+async function pdfToBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(r.result.split(',')[1]);
+    r.onerror=rej;
+    r.readAsDataURL(file);
+  });
+}
+
+function setLoadingMsg(msg){document.getElementById('imp-loading-msg').textContent=msg;}
+
+async function analisarPlano(){
+  const disc=document.getElementById('imp-disc').value;
+  if(!disc||!impFile){alert('Selecione a disciplina e o arquivo.');return;}
+  impDiscCod=disc;
+  const discObj=allDiscs().find(d=>d.cod===disc);
+  const discNome=discObj?discObj.nome:'';
+
+  document.getElementById('imp-step1').style.display='none';
+  document.getElementById('imp-step2').style.display='block';
+  setLoadingMsg('Lendo o PDF...');
+
+  try{
+    const b64=await pdfToBase64(impFile);
+    setLoadingMsg('Enviando para análise...');
+
+    const prompt=`Você é um assistente acadêmico. Analise este documento relacionado à disciplina "${discNome}" e extraia TODAS as informações que possam ser úteis para um estudante universitário gerenciar seu semestre — independentemente do tipo de documento (plano de aula, cronograma, edital, lista de leituras, roteiro de trabalho, regulamento, ementa, etc.).
+
+Organize tudo no seguinte JSON EXATO (sem markdown, sem explicação, só o JSON válido):
+
+{
+  "leituras_obrigatorias": [
+    {"titulo": "...", "autor": "...", "tipo": "artigo|livro|capitulo|outro", "unidade": "N1|N2|ambas|null"}
+  ],
+  "leituras_complementares": [
+    {"titulo": "...", "autor": "...", "tipo": "artigo|livro|capitulo|outro", "unidade": "N1|N2|ambas|null"}
+  ],
+  "avaliacoes": [
+    {"nome": "...", "tipo": "prova|trabalho|seminario|atividade|outro", "peso": 0, "unidade": "N1|N2", "data": "YYYY-MM-DD|null", "descricao": "..."}
+  ],
+  "eventos": [
+    {"titulo": "...", "tipo": "prova|entrega|seminario|atividade|outro", "data": "YYYY-MM-DD|null", "descricao": "..."}
+  ],
+  "temas_n1": ["tema 1", "tema 2"],
+  "temas_n2": ["tema 1", "tema 2"],
+  "observacoes": "qualquer informação relevante que não se encaixe nas categorias acima — instruções do professor, critérios de avaliação, regras de entrega, avisos importantes, etc."
+}
+
+Regras:
+- Se uma categoria não existir no documento, retorne array vazio []
+- Datas no formato YYYY-MM-DD quando encontradas, senão null
+- Pesos em número inteiro (ex: 60 para 60%); se não especificado, use 0
+- Extraia TUDO que for relevante, mesmo que incompleto ou inferido
+- Em "observacoes", inclua qualquer instrução, regra ou aviso que o estudante deva saber
+- Seja generoso na extração: é melhor extrair demais (o estudante vai revisar) do que perder informação`;
+
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:2000,
+        messages:[{
+          role:'user',
+          content:[
+            {type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},
+            {type:'text',text:prompt}
+          ]
+        }]
+      })
+    });
+
+    setLoadingMsg('Processando resultado...');
+    const data=await response.json();
+    if(data.error)throw new Error(data.error.message||'Erro da API');
+
+    const txt=data.content.map(c=>c.text||'').join('');
+    const clean=txt.replace(/```json|```/g,'').trim();
+    impExtracted=JSON.parse(clean);
+
+    document.getElementById('imp-step2').style.display='none';
+    renderRevisao(impExtracted,discNome);
+    document.getElementById('imp-step3').style.display='block';
+
+  }catch(err){
+    document.getElementById('imp-step2').style.display='none';
+    document.getElementById('imp-step1').style.display='block';
+    alert('Erro ao analisar: '+err.message+'\n\nVerifique se o PDF tem texto selecionável (não é imagem escaneada).');
+  }
+}
+
+function renderRevisao(data,discNome){
+  const el=document.getElementById('imp-revisao');
+  let html='';
+  const total=(data.leituras_obrigatorias?.length||0)+(data.leituras_complementares?.length||0)+(data.avaliacoes?.length||0)+(data.eventos?.length||0);
+
+  if(total===0){
+    el.innerHTML=`<div class="emp">${illo('book')}A IA não encontrou informações estruturadas neste PDF. Verifique se o documento tem texto selecionável (não é imagem escaneada) e tente novamente.</div>`;
+    return;
+  }
+
+  // Leituras obrigatórias
+  if(data.leituras_obrigatorias?.length){
+    html+=`<div class="imp-cat-title"><i class="ti ti-book"></i> Leituras obrigatórias (${data.leituras_obrigatorias.length})</div>`;
+    data.leituras_obrigatorias.forEach((l,i)=>{
+      html+=`<div class="imp-item" id="lo-${i}">
+        <input type="checkbox" checked onchange="toggleImpItem(this,'lo-${i}')">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${l.titulo||'Sem título'}</div>
+          <div class="imp-field">${l.autor?l.autor+' · ':''}<span class="tag t-r" style="font-size:9px">Obrigatória</span>${l.unidade?' · '+l.unidade:''}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  // Leituras complementares
+  if(data.leituras_complementares?.length){
+    html+=`<div class="imp-cat-title"><i class="ti ti-books"></i> Leituras complementares (${data.leituras_complementares.length})</div>`;
+    data.leituras_complementares.forEach((l,i)=>{
+      html+=`<div class="imp-item" id="lc-${i}">
+        <input type="checkbox" checked onchange="toggleImpItem(this,'lc-${i}')">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${l.titulo||'Sem título'}</div>
+          <div class="imp-field">${l.autor?l.autor+' · ':''}<span class="tag t-gr" style="font-size:9px">Complementar</span>${l.unidade?' · '+l.unidade:''}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  // Avaliações
+  if(data.avaliacoes?.length){
+    html+=`<div class="imp-cat-title"><i class="ti ti-calculator"></i> Avaliações / notas (${data.avaliacoes.length})</div>`;
+    data.avaliacoes.forEach((a,i)=>{
+      const pesoTag=a.peso?`<span class="tag t-b" style="font-size:9px">Peso: ${a.peso}%</span>`:'';
+      html+=`<div class="imp-item" id="av-${i}">
+        <input type="checkbox" checked onchange="toggleImpItem(this,'av-${i}')">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${a.nome||'Avaliação'}</div>
+          <div class="imp-field">${a.unidade||''} ${pesoTag} ${a.data?'· '+formatImpDate(a.data):''}</div>
+          ${a.descricao?`<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${a.descricao}</div>`:''}
+        </div>
+      </div>`;
+    });
+  }
+
+  // Eventos / datas
+  if(data.eventos?.length){
+    html+=`<div class="imp-cat-title"><i class="ti ti-calendar"></i> Datas e eventos (${data.eventos.length})</div>`;
+    data.eventos.forEach((e,i)=>{
+      html+=`<div class="imp-item" id="ev-${i}">
+        <input type="checkbox" checked onchange="toggleImpItem(this,'ev-${i}')">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${e.titulo||'Evento'}</div>
+          <div class="imp-field">${e.data?formatImpDate(e.data)+' · ':''}<span class="tag t-gr" style="font-size:9px">${e.tipo||'outro'}</span></div>
+          ${e.descricao?`<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${e.descricao}</div>`:''}
+        </div>
+      </div>`;
+    });
+  }
+
+  // Temas
+  const temas=[...(data.temas_n1||[]).map(t=>`N1: ${t}`),...(data.temas_n2||[]).map(t=>`N2: ${t}`)];
+  if(temas.length){
+    html+=`<div class="imp-cat-title"><i class="ti ti-list"></i> Temas identificados</div>
+    <div class="card" style="padding:10px 14px">
+      ${temas.map(t=>`<div style="font-size:12px;padding:3px 0;border-bottom:1px solid var(--border);color:var(--text-secondary)">${t}</div>`).join('')}
+    </div>`;
+  }
+
+  // Observações
+  if(data.observacoes){
+    html+=`<div class="imp-cat-title"><i class="ti ti-info-circle"></i> Observações do plano</div>
+    <div class="card" style="padding:10px 14px;font-size:13px;color:var(--text-secondary);line-height:1.5">${data.observacoes}</div>`;
+  }
+
+  el.innerHTML=html;
+}
+
+function toggleImpItem(cb,id){
+  const el=document.getElementById(id);
+  if(el)el.classList.toggle('selected',!cb.checked);
+}
+
+function formatImpDate(d){
+  if(!d)return'';
+  try{const[y,m,dd]=d.split('-');return`${dd}/${m}/${y}`;}catch{return d;}
+}
+
+function voltarStep1(){
+  document.getElementById('imp-step3').style.display='none';
+  document.getElementById('imp-step1').style.display='block';
+}
+
+function confirmarImportacao(){
+  if(!impExtracted||!impDiscCod)return;
+  const discObj=allDiscs().find(d=>d.cod===impDiscCod);
+  const discNome=discObj?discObj.nome:'';
+  let leitAdded=0,avAdded=0,evAdded=0;
+
+  // Leituras obrigatórias selecionadas
+  (impExtracted.leituras_obrigatorias||[]).forEach((l,i)=>{
+    const cb=document.querySelector(`#lo-${i} input[type=checkbox]`);
+    if(cb?.checked){
+      S.le.push({id:Date.now()+Math.random(),titulo:l.titulo+(l.autor?` — ${l.autor}`:''),disc:discNome,prazo:null,link:'',done:false});
+      leitAdded++;
+    }
+  });
+
+  // Leituras complementares selecionadas
+  (impExtracted.leituras_complementares||[]).forEach((l,i)=>{
+    const cb=document.querySelector(`#lc-${i} input[type=checkbox]`);
+    if(cb?.checked){
+      S.le.push({id:Date.now()+Math.random(),titulo:`[Complementar] ${l.titulo}${l.autor?' — '+l.autor:''}`,disc:discNome,prazo:null,link:'',done:false});
+      leitAdded++;
+    }
+  });
+
+  // Avaliações selecionadas → vão para Notas
+  (impExtracted.avaliacoes||[]).forEach((a,i)=>{
+    const cb=document.querySelector(`#av-${i} input[type=checkbox]`);
+    if(cb?.checked){
+      if(!S.notas)S.notas={};
+      if(!S.notas[impDiscCod])S.notas[impDiscCod]=[];
+      S.notas[impDiscCod].push({
+        id:Date.now()+Math.random(),
+        nome:a.nome||'Avaliação',
+        unid:a.unidade==='N2'?'N2':'N1',
+        peso:a.peso||0,
+        nota:null
+      });
+      // Se tem data, também vai para agenda
+      if(a.data){
+        S.ev.push({id:Date.now()+Math.random(),titulo:a.nome||'Avaliação',disc:discNome,tipo:a.tipo==='prova'?'prova':'entrega',data:a.data});
+        evAdded++;
+      }
+      avAdded++;
+    }
+  });
+
+  // Eventos selecionados → agenda
+  (impExtracted.eventos||[]).forEach((e,i)=>{
+    const cb=document.querySelector(`#ev-${i} input[type=checkbox]`);
+    if(cb?.checked&&e.data){
+      S.ev.push({id:Date.now()+Math.random(),titulo:e.titulo||'Evento',disc:discNome,tipo:e.tipo||'outro',data:e.data});
+      evAdded++;
+    }
+  });
+
+  saveAll();
+
+  const msgs=[];
+  if(leitAdded)msgs.push(`${leitAdded} leitura(s) adicionada(s)`);
+  if(avAdded)msgs.push(`${avAdded} avaliação(ões) em Notas`);
+  if(evAdded)msgs.push(`${evAdded} evento(s) na Agenda`);
+
+  document.getElementById('imp-step3').style.display='none';
+  document.getElementById('imp-sucesso-msg').textContent=msgs.join(' · ');
+  document.getElementById('imp-step4').style.display='block';
+  renderAll();
+}
+
+function novaImportacao(){
+  impFile=null;impExtracted=null;impDiscCod='';
+  document.getElementById('imp-file').value='';
+  document.getElementById('imp-file-info').style.display='none';
+  document.getElementById('imp-btn-analisar').style.display='none';
+  document.getElementById('imp-step4').style.display='none';
+  document.getElementById('imp-step1').style.display='block';
+  fillImpSel();
+}
+
+// ── FIM IMPORTAR PLANO ─────────────────────────────────────────────
+
+function exportData(){
+  const blob=new Blob([JSON.stringify({ev:S.ev,le:S.le,tr:S.tr,mat:S.mat,ap:S.ap,disc_meta:S.disc_meta,icProjeto:S.icProjeto,icFases:S.icFases,icLeit:S.icLeit,notas:S.notas,semAtivo:S.semAtivo},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  const hoje=new Date().toISOString().slice(0,10);
+  a.download=`mackenzie_dashboard_backup_${hoje}.json`;a.click();
+}
+function importData(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!confirm('Importar este backup vai substituir os dados atuais. Continuar?'))return;
+      S.ev=data.ev||[];S.le=data.le||[];S.tr=data.tr||[];S.mat=data.mat||[];
+      S.ap=data.ap||{};S.disc_meta=data.disc_meta||{};
+      S.icProjeto=data.icProjeto||null;S.icFases=data.icFases||[];S.icLeit=data.icLeit||[];
+      S.notas=data.notas||{};
+      if(data.semAtivo)S.semAtivo=data.semAtivo;
+      saveAll();renderAll();
+      alert('Dados importados com sucesso.');
+    }catch(err){
+      alert('Erro ao importar: arquivo inválido.');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+}
+function resetAll(){
+  if(!confirm('Apagar todos os dados inseridos?'))return;
+  S.ev=[];S.le=[];S.tr=[];S.mat=[];S.ap={};S.disc_meta={};S.icProjeto=null;S.icFases=[];S.icLeit=[];S.notas={};
+  saveAll();renderAll();
+}
+
+document.getElementById('hdate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderAll();
+</script>
+</body>
+</html>
