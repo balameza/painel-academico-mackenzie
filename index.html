@@ -201,7 +201,8 @@ body{font-family:var(--font-sans);color:var(--text-primary);font-size:15px;-webk
         <p id="hdate"></p>
       </div>
     </div>
-    <div style="display:flex;gap:7px">
+    <div style="display:flex;gap:7px;align-items:center">
+      <span id="sync-status" style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;font-family:var(--font-mono)"></span>
       <a href="https://mackenzie365-my.sharepoint.com/:f:/g/personal/10434461_mackenzista_com_br/IgAnQJdV-CdnQZqAd7xL2ZTcAVQBXWAgst7hwLqla82PY7Y?e=jsTyyB" target="_blank" class="btn" style="display:flex;align-items:center;gap:5px"><i class="ti ti-brand-onedrive"></i> OneDrive</a>
       <button class="btn" onclick="showPane('config')"><i class="ti ti-settings"></i></button>
     </div>
@@ -584,7 +585,7 @@ body{font-family:var(--font-sans);color:var(--text-primary);font-size:15px;-webk
 </div>
 </div>
 
-<script>
+<script type="module">
 const ETAPAS={
   6:[
     {cod:'ENEX53596',nome:'Ato Adm., Controle da Adm. Pública e Resp. Civil do Estado',abrev:'ATO ADM'},
@@ -651,8 +652,73 @@ const MAT_LBL={anotacoes:'Anotações',slides:'Slides',doutrina:'Doutrina',grava
 const EV_LBL={prova:'Prova',apostila_inicio:'Início apostila',apostila_fim:'Prazo apostila',revisao:'Revisão',entrega:'Entrega',seminario:'Seminário',ic_prazo:'IC — prazo',atividade:'Atividade',outro:'Outro'};
 const IC_FASE_LBL={relatorio_parcial:'Relatório parcial',relatorio_final:'Relatório final',fichamento:'Fichamento',coleta_dados:'Coleta de dados',analise:'Análise / escrita',apresentacao:'Apresentação',submissao:'Submissão de artigo',orientacao:'Reunião de orientação',outro:'Outro'};
 
+// ── FIREBASE CONFIG ────────────────────────────────────────────────
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDj1lgWKOkdunRaf58piLTWqSHmYISrA_A",
+  authDomain: "painel-academico-mackenzie.firebaseapp.com",
+  projectId: "painel-academico-mackenzie",
+  storageBucket: "painel-academico-mackenzie.firebasestorage.app",
+  messagingSenderId: "775208964713",
+  appId: "1:775208964713:web:139286eab22a601cddc8f8"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+const DOC_ID = 'dados';
+const COL = 'painel';
+
+// fallback localStorage enquanto Firebase carrega
 function ld(k,d){try{const v=localStorage.getItem('mack3_'+k);return v!==null?JSON.parse(v):d}catch{return d}}
 function sv(k,v){try{localStorage.setItem('mack3_'+k,JSON.stringify(v))}catch{}}
+
+// Indicador de sincronização
+function setSyncStatus(status){
+  const el=document.getElementById('sync-status');
+  if(!el)return;
+  const map={saving:'<i class="ti ti-cloud-upload" style="font-size:13px"></i> Salvando...',saved:'<i class="ti ti-cloud-check" style="font-size:13px"></i> Sincronizado',error:'<i class="ti ti-cloud-x" style="font-size:13px"></i> Erro ao salvar',loading:'<i class="ti ti-cloud-download" style="font-size:13px"></i> Carregando...'};
+  const clr={saving:'var(--text-warning)',saved:'var(--text-success)',error:'var(--text-danger)',loading:'var(--text-accent)'};
+  el.innerHTML=map[status]||'';
+  el.style.color=clr[status]||'var(--text-muted)';
+}
+
+async function loadFromFirebase(){
+  setSyncStatus('loading');
+  try{
+    const ref=doc(db,COL,DOC_ID);
+    const snap=await getDoc(ref);
+    if(snap.exists()){
+      const data=snap.data();
+      S.ev=data.ev||[];S.le=data.le||[];S.tr=data.tr||[];S.mat=data.mat||[];
+      S.ap=data.ap||{};S.disc_meta=data.dm||{};S.semAtivo=data.sa||6;
+      S.icProjeto=data.icp||null;S.icFases=data.icf||[];S.icLeit=data.icl||[];
+      S.notas=data.notas||{};
+      // sync to localStorage as cache
+      Object.entries(data).forEach(([k,v])=>sv(k,JSON.stringify(v)));
+    }
+    setSyncStatus('saved');
+  }catch(e){
+    console.warn('Firebase load error:',e);
+    setSyncStatus('error');
+  }
+  renderAll();
+}
+
+let saveTimer=null;
+async function saveToFirebase(){
+  setSyncStatus('saving');
+  const data={ev:S.ev,le:S.le,tr:S.tr,mat:S.mat,ap:S.ap,dm:S.disc_meta,sa:S.semAtivo,icp:S.icProjeto,icf:S.icFases,icl:S.icLeit,notas:S.notas||{}};
+  try{
+    await setDoc(doc(db,COL,DOC_ID),data);
+    setSyncStatus('saved');
+  }catch(e){
+    console.warn('Firebase save error:',e);
+    setSyncStatus('error');
+  }
+}
+// ── FIM FIREBASE ────────────────────────────────────────────────────
 function illo(kind){
   const ic={
     calendar:'<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="9" y="13" width="38" height="33" rx="4" stroke="#ad0000" stroke-width="2"/><path d="M9 22h38" stroke="#ad0000" stroke-width="2"/><path d="M18 9v8M38 9v8" stroke="#ad0000" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="30" r="2" fill="#ad0000" opacity=".5"/><circle cx="28" cy="30" r="2" fill="#ad0000" opacity=".5"/><circle cx="37" cy="30" r="2" fill="#ad0000" opacity=".5"/><circle cx="19" cy="38" r="2" fill="#ad0000" opacity=".5"/><circle cx="28" cy="38" r="2" fill="#ad0000"/></svg>',
@@ -1526,6 +1592,9 @@ function saveAll(){
   sv('ap',S.ap);sv('dm',S.disc_meta);sv('sa',S.semAtivo);
   sv('icp',S.icProjeto);sv('icf',S.icFases);sv('icl',S.icLeit);
   sv('notas',S.notas||{});
+  // debounce Firebase save (500ms)
+  if(saveTimer)clearTimeout(saveTimer);
+  saveTimer=setTimeout(saveToFirebase,500);
 }
 
 // ── FIM NOTAS ──────────────────────────────────────────────────────
@@ -1885,7 +1954,25 @@ function resetAll(){
 }
 
 document.getElementById('hdate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-renderAll();
+
+// Expor funções para window (necessário com type="module")
+Object.assign(window,{
+  showPane,filterEv,addEv,delEv,saveEv,toggleEdit,
+  addLeit,togLeit,delLeit,saveLeit,
+  addTrab,delTrab,setTrSt,saveTrab,
+  addIcFase,togIcFase,delIcFase,saveIcFase,
+  addIcLeit,setIcLSt,delIcLeit,saveIcLeit,
+  showIcForm,cancelIcForm,saveIcProjeto,
+  addMat,delMat,saveMat,toggleMatForm,
+  addAvaliacao,delAvaliacao,updateNota,
+  setSemAtivo,setSF,setApSt,setMeta,
+  voltarStep1,confirmarImportacao,novaImportacao,analisarPlano,
+  handleFileSelect,handleDrop,clearFile,toggleImpItem,
+  exportData,importData,resetAll,renderNotas
+});
+
+// Load from Firebase on start (falls back to localStorage cache if offline)
+loadFromFirebase();
 </script>
 </body>
 </html>
