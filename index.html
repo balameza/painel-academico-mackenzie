@@ -191,6 +191,22 @@ body{font-family:var(--font-sans);color:var(--text-primary);font-size:15px;-webk
 </style>
 </head>
 <body>
+
+<!-- TELA DE LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <img src="data:image/png;base64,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" class="login-logo" alt="Mackenzie">
+    <div class="login-title">Painel Acadêmico</div>
+    <div class="login-sub">Direito · Mackenzie<br>Acesse com sua conta Google para entrar no seu painel pessoal.</div>
+    <button class="btn-google" onclick="fazerLogin()">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 6.294C4.672 4.169 6.656 3.58 9 3.58z"/></svg>
+      Entrar com Google
+    </button>
+  </div>
+</div>
+
+<!-- APP PRINCIPAL -->
+<div id="app-content">
 <div class="wrap">
 <div class="app">
   <div class="masthead">
@@ -206,6 +222,11 @@ body{font-family:var(--font-sans);color:var(--text-primary);font-size:15px;-webk
       <span id="sync-status" style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;font-family:var(--font-mono)"></span>
       <a href="https://mackenzie365-my.sharepoint.com/:f:/g/personal/10434461_mackenzista_com_br/IgAnQJdV-CdnQZqAd7xL2ZTcAVQBXWAgst7hwLqla82PY7Y?e=jsTyyB" target="_blank" class="btn" style="display:flex;align-items:center;gap:5px"><i class="ti ti-brand-onedrive"></i> OneDrive</a>
       <button class="btn" onclick="showPane('config')"><i class="ti ti-settings"></i></button>
+      <button class="user-chip" onclick="fazerLogout()" title="Clique para sair">
+        <img id="user-photo" src="" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;display:none">
+        <span id="user-name" style="font-size:12px;font-weight:600"></span>
+        <i class="ti ti-logout" style="font-size:13px"></i>
+      </button>
     </div>
   </div>
   <div class="accent-strip"></div>
@@ -687,6 +708,7 @@ const IC_FASE_LBL={relatorio_parcial:'Relatório parcial',relatorio_final:'Relat
 // ── FIREBASE CONFIG ────────────────────────────────────────────────
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDj1lgWKOkdunRaf58piLTWqSHmYISrA_A",
@@ -699,55 +721,84 @@ const firebaseConfig = {
 
 const fbApp = initializeApp(firebaseConfig);
 const db = getFirestore(fbApp);
-const DOC_ID = 'dados';
-const COL = 'painel';
+const auth = getAuth(fbApp);
+const googleProvider = new GoogleAuthProvider();
 
-// fallback localStorage enquanto Firebase carrega
+let currentUser = null;
+
+function userDocRef(uid){ return doc(db,'usuarios',uid,'painel','dados'); }
+
 function ld(k,d){try{const v=localStorage.getItem('mack3_'+k);return v!==null?JSON.parse(v):d}catch{return d}}
 function sv(k,v){try{localStorage.setItem('mack3_'+k,JSON.stringify(v))}catch{}}
 
-// Indicador de sincronização
 function setSyncStatus(status){
-  const el=document.getElementById('sync-status');
-  if(!el)return;
-  const map={saving:'<i class="ti ti-cloud-upload" style="font-size:13px"></i> Salvando...',saved:'<i class="ti ti-cloud-check" style="font-size:13px"></i> Sincronizado',error:'<i class="ti ti-cloud-x" style="font-size:13px"></i> Erro ao salvar',loading:'<i class="ti ti-cloud-download" style="font-size:13px"></i> Carregando...'};
+  const el=document.getElementById('sync-status');if(!el)return;
+  const map={
+    saving:'<i class="ti ti-cloud-upload" style="font-size:13px"></i> Salvando...',
+    saved:'<i class="ti ti-cloud-check" style="font-size:13px"></i> Sincronizado',
+    error:'<i class="ti ti-cloud-x" style="font-size:13px"></i> Erro ao salvar',
+    loading:'<i class="ti ti-cloud-download" style="font-size:13px"></i> Carregando...'
+  };
   const clr={saving:'var(--text-warning)',saved:'var(--text-success)',error:'var(--text-danger)',loading:'var(--text-accent)'};
-  el.innerHTML=map[status]||'';
-  el.style.color=clr[status]||'var(--text-muted)';
+  el.innerHTML=map[status]||'';el.style.color=clr[status]||'var(--text-muted)';
+}
+
+function showLoginScreen(){
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app-content').style.display='none';
+}
+function showAppScreen(user){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app-content').style.display='block';
+  // Atualiza info do usuário no header
+  const uname=document.getElementById('user-name');
+  const uphoto=document.getElementById('user-photo');
+  if(uname)uname.textContent=user.displayName?.split(' ')[0]||user.email;
+  if(uphoto&&user.photoURL){uphoto.src=user.photoURL;uphoto.style.display='inline-block';}
+}
+
+async function fazerLogin(){
+  try{
+    await signInWithPopup(auth,googleProvider);
+  }catch(e){
+    console.error('Erro login:',e);
+    alert('Erro ao fazer login. Tente novamente.');
+  }
+}
+async function fazerLogout(){
+  if(!confirm('Sair da sua conta?'))return;
+  await signOut(auth);
 }
 
 async function loadFromFirebase(){
+  if(!currentUser)return;
   setSyncStatus('loading');
   try{
-    const ref=doc(db,COL,DOC_ID);
-    const snap=await getDoc(ref);
+    const snap=await getDoc(userDocRef(currentUser.uid));
     if(snap.exists()){
       const data=snap.data();
       S.ev=data.ev||[];S.le=data.le||[];S.tr=data.tr||[];S.mat=data.mat||[];
       S.ap=data.ap||{};S.disc_meta=data.dm||{};S.semAtivo=data.sa||6;
       S.icProjeto=data.icp||null;S.icFases=data.icf||[];S.icLeit=data.icl||[];
       S.notas=data.notas||{};
-      // sync to localStorage as cache
-      Object.entries(data).forEach(([k,v])=>sv(k,JSON.stringify(v)));
     }
     setSyncStatus('saved');
   }catch(e){
-    console.warn('Firebase load error:',e);
-    setSyncStatus('error');
+    console.warn('Firebase load error:',e);setSyncStatus('error');
   }
   renderAll();
 }
 
 let saveTimer=null;
 async function saveToFirebase(){
+  if(!currentUser){setSyncStatus('error');return;}
   setSyncStatus('saving');
   const data={ev:S.ev,le:S.le,tr:S.tr,mat:S.mat,ap:S.ap,dm:S.disc_meta,sa:S.semAtivo,icp:S.icProjeto,icf:S.icFases,icl:S.icLeit,notas:S.notas||{}};
   try{
-    await setDoc(doc(db,COL,DOC_ID),data);
+    await setDoc(userDocRef(currentUser.uid),data);
     setSyncStatus('saved');
   }catch(e){
-    console.warn('Firebase save error:',e);
-    setSyncStatus('error');
+    console.warn('Firebase save error:',e);setSyncStatus('error');
   }
 }
 // ── FIM FIREBASE ────────────────────────────────────────────────────
@@ -1989,6 +2040,7 @@ document.getElementById('hdate').textContent=new Date().toLocaleDateString('pt-B
 
 // Expor funções para window (necessário com type="module")
 Object.assign(window,{
+  fazerLogin,fazerLogout,
   showPane,filterEv,addEv,delEv,saveEv,toggleEdit,
   addLeit,togLeit,delLeit,saveLeit,
   addTrab,delTrab,setTrSt,saveTrab,
@@ -2003,8 +2055,17 @@ Object.assign(window,{
   exportData,importData,resetAll,renderNotas
 });
 
-// Load from Firebase on start (falls back to localStorage cache if offline)
-loadFromFirebase();
+// Monitorar estado de autenticação
+onAuthStateChanged(auth,(user)=>{
+  if(user){
+    currentUser=user;
+    showAppScreen(user);
+    loadFromFirebase();
+  }else{
+    currentUser=null;
+    showLoginScreen();
+  }
+});
 </script>
 </body>
 </html>
